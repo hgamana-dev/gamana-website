@@ -9,6 +9,16 @@
 
     <body>
 
+        <!-- SEASONAL HOLIDAY PROMO BANNER -->
+        <div class="holiday-banner">
+            <p>
+                <strong>SEASONAL SPECIALS!</strong>
+                Discover our limited-edition holiday treats.
+                Order early to reserve yours!
+            </p>
+            <a href="#product-gallery">Explore Specials</a>
+        </div>
+
         <!-- Header -->
         <header class="header">
             <a href="index.html" class="brand">
@@ -19,6 +29,7 @@
                     <span>FLY, BAKE, SMILE</span>
                 </div>
             </a>
+
             <nav class="navigation">
                 <a href="index.html" class="active">Home</a>
                 <a href="menu.html">Menu</a>
@@ -27,37 +38,270 @@
                 <a href="about.html">About Us</a>
             </nav>
         </header>
+
         <main>
 
-            <!-- Hero Section-->
-             <!-- Home -->
+            <!-- HERO SECTION -->
             <section id="home" class="hero">
 
                 <div class="hero-c">
-                <p class="tagline">A LITTLE JOY FROM OUR OVEN</p>
+                    <p class="tagline">A LITTLE JOY FROM OUR OVEN</p>
 
-                <h2>
-                    Made with care.<br>
-                    <em>Baked with joy.</em>
-                </h2>
+                    <h2>
+                        Made with care.<br>
+                        <em>Baked with joy.</em>
+                    </h2>
 
-                <p>
-                    Welcome to Majo Panya, where every bread, pastry, and cake is made with love
-                </p>
+                    <p>
+                        Welcome to Majo Panya, where every bread,
+                        pastry, and cake is made with love.
+                    </p>
 
-                <a href="menu.html" class="button">Explore our menu</a>
+                    <a href="menu.html" class="button">Explore our menu</a>
                 </div>
 
                 <div class="hero-picture">
-                    <img src="images/pandesal.jpg" alt="breads">
+                    <img src="images/pandesal.jpg" alt="Freshly baked bread">
                 </div>
 
             </section>
+
+
+            <!-- HIGHLIGHTED DAILY BAKES -->
+            <section class="daily-bakes-section">
+
+                <div class="section-heading">
+                    <span class="section-label">FRESH FROM OUR OVEN</span>
+                    <h2>Today's Daily Bakes</h2>
+                    <p>Enjoy our freshly baked favorites, made with care every day.</p>
+                </div>
+
+                <div class="daily-bakes-list">
+
+                    <div class="daily-bake-card">
+                        <img src="images/pandesal.jpg" alt="Fresh pandesal">
+
+                        <div class="daily-bake-info">
+                            <h3>Classic Pandesal</h3>
+                            <p>Soft, warm, and freshly baked bread for your everyday moments.</p>
+                            <a href="menu.html" class="text-link">View Menu</a>
+                        </div>
+                    </div>
+
+                    <div class="daily-bake-card">
+                        <img src="images/ensaymada.jpg" alt="Fresh ensaymada">
+
+                        <div class="daily-bake-info">
+                            <h3>Cheesy Ensaymada</h3>
+                            <p>Soft and fluffy bread topped with a sweet and cheesy finish.</p>
+                            <a href="menu.html" class="text-link">View Menu</a>
+                        </div>
+                    </div>
+
+                    <div class="daily-bake-card">
+                        <img src="images/spanish-bread.jpg" alt="Fresh Spanish bread">
+
+                        <div class="daily-bake-info">
+                            <h3>Spanish Bread</h3>
+                            <p>A soft bread roll with a sweet and buttery filling.</p>
+                            <a href="menu.html" class="text-link">View Menu</a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- INTERACTIVE PRODUCT GALLERY -->
+            <section id="product-gallery" class="menu-section">
+
+                <div class="section-heading">
+                    <span class="section-label">OUR BAKERY COLLECTION</span>
+                    <h2>Explore Our Bakes</h2>
+                    <p>Find something delicious for every craving and occasion.</p>
+                </div>
+
+                <!-- PRODUCT FILTER BUTTONS -->
+                <div class="filter-buttons">
+
+                    <button class="filter active" data-filter="all">
+                        All
+                    </button>
+
+                    <button class="filter" data-filter="bread">
+                        Daily Breads
+                    </button>
+
+                    <button class="filter" data-filter="pastry">
+                        Pastries
+                    </button>
+
+                    <button class="filter" data-filter="holiday">
+                        Seasonal Holiday Specials
+                    </button>
+
+                </div>
+
+
+                <!-- PRODUCT CARDS -->
+                <div class="product-list">
+
+                    <!-- DAILY BREADS -->
+                    <div class="product-card" data-category="bread">
+                        <img src="images/pandesal.jpg" alt="Classic Pandesal">
+
+                        <div class="product-info">
+                            <h3>Classic Pandesal</h3>
+                            <p>Soft and fluffy Filipino bread, perfect for breakfast.</p>
+                            <strong>Daily Breads</strong>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bread">
+                        <img src="images/ensaymada.jpg" alt="Cheesy Ensaymada">
+
+                        <div class="product-info">
+                            <h3>Cheesy Ensaymada</h3>
+                            <p>A soft and sweet bread topped with butter and cheese.</p>
+                            <strong>Daily Breads</strong>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bread">
+                        <img src="images/spanish-bread.jpg" alt="Spanish Bread">
+
+                        <div class="product-info">
+                            <h3>Spanish Bread</h3>
+                            <p>A delicious bread roll filled with sweet buttery crumbs.</p>
+                            <strong>Daily Breads</strong>
+                        </div>
+                    </div>
+
+
+                    <!-- PASTRIES -->
+                    <div class="product-card" data-category="pastry">
+                        <img src="images/croissant.jpg" alt="Croissant">
+
+                        <div class="product-info">
+                            <h3>Butter Croissant</h3>
+                            <p>A flaky and buttery pastry with a golden finish.</p>
+                            <strong>Pastries</strong>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="pastry">
+                        <img src="images/cinnamon-roll.jpg" alt="Cinnamon Roll">
+
+                        <div class="product-info">
+                            <h3>Cinnamon Roll</h3>
+                            <p>A soft pastry filled with sweet cinnamon flavor.</p>
+                            <strong>Pastries</strong>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="pastry">
+                        <img src="images/fruit-tart.jpg" alt="Fruit Tart">
+
+                        <div class="product-info">
+                            <h3>Fruit Tart</h3>
+                            <p>A delightful pastry topped with fresh and colorful fruits.</p>
+                            <strong>Pastries</strong>
+                        </div>
+                    </div>
+
+
+                    <!-- SEASONAL HOLIDAY SPECIALS -->
+                    <div class="product-card" data-category="holiday">
+                        <img src="images/holiday-bread.jpg" alt="Holiday Special Bread">
+
+                        <div class="product-info">
+                            <h3>Holiday Special Bread</h3>
+                            <p>A limited-edition seasonal bread made for festive celebrations.</p>
+                            <strong>Seasonal Holiday Special</strong>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="holiday">
+                        <img src="images/gingerbread-cookies.jpg" alt="Gingerbread Cookies">
+
+                        <div class="product-info">
+                            <h3>Gingerbread Cookies</h3>
+                            <p>Festive cookies with a warm, sweet, and spiced flavor.</p>
+                            <strong>Seasonal Holiday Special</strong>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="holiday">
+                        <img src="images/holiday-cake.jpg" alt="Holiday Cake">
+
+                        <div class="product-info">
+                            <h3>Holiday Celebration Cake</h3>
+                            <p>A special cake perfect for sharing during the holidays.</p>
+                            <strong>Seasonal Holiday Special</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+                <p class="price-note">
+                    Visit our Menu page for product details and prices.
+                </p>
+
+                <div class="gallery-button">
+                    <a href="menu.html" class="button">See Full Menu</a>
+                </div>
+
+            </section>
+
+
+            <!-- CUSTOMER REVIEWS PREVIEW -->
+            <section class="reviews-section">
+
+                <div class="section-heading">
+                    <span class="section-label">KIND WORDS</span>
+                    <h2>What Our Customers Say</h2>
+                    <p>Every bite is made to bring a little joy to your day.</p>
+                </div>
+
+                <div class="review-list">
+
+                    <div class="review-card">
+                        <p class="stars">★★★★★</p>
+                        <p>
+                            "The bread is soft, fresh, and delicious.
+                            Perfect for breakfast!"
+                        </p>
+                        <h3>Customer Review</h3>
+                        <span class="review-note">Sample text — replace with an actual customer review.</span>
+                    </div>
+
+                    <div class="review-card">
+                        <p class="stars">★★★★★</p>
+                        <p>
+                            "I love the pastries! They are a lovely treat
+                            to share with family and friends."
+                        </p>
+                        <h3>Customer Review</h3>
+                        <span class="review-note">Sample text — replace with an actual customer review.</span>
+                    </div>
+
+                </div>
+
+                <div class="reviews-button">
+                    <a href="about.html" class="button">Learn More About Us</a>
+                </div>
+
+            </section>
+
         </main>
-        
+
+
         <!-- Footer -->
         <footer class="footer">
+
             <div class="footer-content">
+
                 <div class="footer-brand">
                     <h2>Majo Panya</h2>
                     <p>Fly, Bake and Smile</p>
@@ -85,8 +329,10 @@
                 <p>© 2026 Majo Panya. All Rights Reserved.</p>
                 <p>Developer: Heart Nicole Gamana</p>
             </div>
+
         </footer>
 
         <script src="js/script.js"></script>
+
     </body>
 </html>

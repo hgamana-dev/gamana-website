@@ -587,3 +587,161 @@ a {
         font-size: 28px;
     }
 }
+
+
+/* SEASONAL HOLIDAY PROMO BANNER */
+
+.holiday-banner {
+    background-color: #AAB78A;
+    color: #2B190F;
+    padding: 12px 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+    flex-wrap: wrap;
+}
+
+.holiday-banner p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.holiday-banner a {
+    color: #2B190F;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+
+/* HIGHLIGHTED DAILY BAKES */
+
+.daily-bakes-section {
+    padding: 60px 7%;
+    background-color: #FFF4E5;
+}
+
+.daily-bakes-list {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.daily-bake-card {
+    width: 30%;
+    min-width: 220px;
+    max-width: 350px;
+    background-color: #E5E9D5;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.daily-bake-card:hover {
+    transform: translateY(-5px);
+}
+
+.daily-bake-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.daily-bake-info {
+    padding: 18px;
+}
+
+.daily-bake-info h3 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin: 0 0 10px;
+}
+
+.daily-bake-info p {
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 65px;
+}
+
+.text-link {
+    display: inline-block;
+    color: #593923;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-top: 5px;
+}
+
+
+/* PRODUCT GALLERY BUTTON */
+
+.gallery-button,
+.reviews-button {
+    text-align: center;
+    margin-top: 30px;
+}
+
+
+/* CUSTOMER REVIEWS PREVIEW */
+
+.review-card h3 {
+    font-family: Georgia, serif;
+    color: #AAB78A;
+    margin-bottom: 5px;
+}
+
+.review-note {
+    display: block;
+    font-size: 11px;
+    color: #D7C9B7;
+    font-style: italic;
+}
+
+
+/* RESPONSIVE DESIGN FOR NEW HOMEPAGE SECTIONS */
+
+@media screen and (max-width: 700px) {
+
+    .holiday-banner {
+        flex-direction: column;
+        gap: 7px;
+        padding: 12px 5%;
+    }
+
+    .daily-bakes-section {
+        padding: 40px 5%;
+    }
+
+    .daily-bakes-list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .daily-bake-card {
+        width: 100%;
+        max-width: 450px;
+    }
+
+    .daily-bake-info p {
+        min-height: auto;
+    }
+
+    .filter-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .filter {
+        margin: 4px;
+        padding: 9px 14px;
+        font-size: 12px;
+    }
+
+    .product-card {
+        width: 100%;
+    }
+}

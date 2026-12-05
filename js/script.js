@@ -85,27 +85,33 @@ if (orderForm) {
 
             event.preventDefault();
 
-            formMessage.textContent =
-                "Please describe the cake design you want.";
+            if (formMessage) {
+                formMessage.textContent =
+                    "Please describe the cake design you want.";
 
-            formMessage.style.color = "red";
+                formMessage.style.color = "red";
+            }
 
             return;
         }
 
         // SHOW MESSAGE
 
-        formMessage.textContent =
-            "Thank you, " + customerName +
-            "! Your order is being submitted. Please wait.";
+        if (formMessage) {
+            formMessage.textContent =
+                "Thank you, " + customerName +
+                "! Your order is being submitted. Please wait.";
 
-        formMessage.style.color = "#593923";
+            formMessage.style.color = "#593923";
+        }
 
         // CHANGE BUTTON TEXT
 
-        submitBtn.textContent = "Sending Order...";
-        submitBtn.disabled = true;
-
+        if (submitBtn) {
+            submitBtn.textContent = "Sending Order...";
+            submitBtn.disabled = true;
+        }
+        
         // FORMSUBMIT WILL PROCESS THE FORM
 
     });
