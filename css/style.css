@@ -1,3 +1,4 @@
+
 /*
     MAJO PANYA COLOR PALETTE
     Dark Brown: #2B190F
@@ -6,7 +7,6 @@
     Light Sage: #E5E9D5
     Cream:      #FFF4E5
 */
-
 
 * {
     box-sizing: border-box;
@@ -32,6 +32,7 @@ a {
 }
 
 /* HEADER */
+
 .header {
     background-color: #2B190F;
     color: #FFF4E5;
@@ -73,13 +74,16 @@ a {
 .navigation a {
     color: #FFF4E5;
     font-size: 14px;
+    transition: color 0.3s;
 }
 
-.navigation a:hover {
+.navigation a:hover,
+.navigation a.active {
     color: #AAB78A;
 }
 
-/* IN GENERAL */
+/* GENERAL */
+
 .section-heading {
     text-align: center;
     margin-bottom: 30px;
@@ -111,6 +115,7 @@ a {
     font-weight: bold;
     border: none;
     cursor: pointer;
+    transition: background-color 0.3s;
 }
 
 .button:hover {
@@ -118,43 +123,35 @@ a {
 }
 
 /* HOME */
+
 .hero {
     background-color: #E5E9D5;
-    padding: 25px 6%;
+    padding: 55px 6%;
     display: flex;
     align-items: center;
     gap: 35px;
+    min-height: 480px;
 }
 
-.promo {
-    display: none;
-}
-
-.hero-content {
+.hero-c {
     width: 45%;
 }
 
-.small-title {
-    letter-spacing: 3px;
-    font-weight: bold;
-    color: #78864F;
-}
-
-.hero-content h2 {
+.hero-c h2 {
     font-family: Georgia, serif;
     font-size: 58px;
     margin: 5px 0;
     color: #2B190F;
 }
 
+.hero-c p {
+    line-height: 1.6;
+}
+
 .tagline {
     font-family: Georgia, serif;
     font-size: 23px;
     font-style: italic;
-}
-
-.hero-content p {
-    line-height: 1.6;
 }
 
 .hero-picture {
@@ -169,26 +166,15 @@ a {
 }
 
 /* ABOUT */
-.about {
-    padding: 55px 8%;
-    display: flex;
-    align-items: center;
-    gap: 45px;
-}
 
-.about-picture {
-    width: 48%;
-}
-
-.about-picture img {
-    width: 100%;
-    height: 290px;
-    object-fit: cover;
-    border-radius: 12px;
+.about-section {
+    padding: 65px 8%;
+    background-color: #FFF4E5;
 }
 
 .about-text {
-    width: 52%;
+    max-width: 850px;
+    margin: auto;
     line-height: 1.7;
 }
 
@@ -198,15 +184,11 @@ a {
     margin: 5px 0;
 }
 
-.text-button {
-    color: #596B3D;
-    font-weight: bold;
-}
+/* FEATURES */
 
-/* ORIGINAL FEATURES SECTION */
 .features-section {
-    padding: 45px 7%;
-    background-color: #FFF4E5;
+    padding: 55px 7%;
+    background-color: #E5E9D5;
     text-align: center;
 }
 
@@ -222,16 +204,16 @@ a {
 }
 
 .feature-card {
-    width: 10%;
+    width: 40%;
     max-width: 400px;
-    background-color: #E5E9D5;
+    background-color: #FFF4E5;
     border-radius: 10px;
     overflow: hidden;
 }
 
 .feature-card img {
     width: 100%;
-    height: 100px;
+    height: 220px;
     object-fit: cover;
 }
 
@@ -249,6 +231,7 @@ a {
     background-color: #2B190F;
     color: #FFF4E5;
     padding: 55px 6%;
+    min-height: 600px;
 }
 
 .menu-section .section-heading p {
@@ -268,6 +251,7 @@ a {
     margin: 5px;
     border-radius: 20px;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 .filter.active,
@@ -327,12 +311,14 @@ a {
 }
 
 /* CUSTOM CAKE */
+
 .cake-section {
     background-color: #FFF4E5;
     padding: 55px 8%;
     display: flex;
     align-items: center;
     gap: 40px;
+    min-height: 450px;
 }
 
 .cake-picture {
@@ -357,6 +343,7 @@ a {
 }
 
 /* ORDER FORM */
+
 .order-section {
     background-color: #E5E9D5;
     padding: 55px 8%;
@@ -431,12 +418,18 @@ a {
     margin-top: 10px;
 }
 
+.submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 .form-message {
     font-weight: bold;
     color: #536B3D;
 }
 
 /* REVIEWS */
+
 .reviews-section {
     background-color: #2B190F;
     color: #FFF4E5;
@@ -449,11 +442,13 @@ a {
 
 .review-list {
     display: flex;
+    justify-content: center;
     gap: 20px;
 }
 
 .review-card {
-    width: 33.33%;
+    width: 50%;
+    max-width: 450px;
     padding: 22px;
     border: 1px solid #AAB78A;
     border-radius: 10px;
@@ -466,6 +461,7 @@ a {
 }
 
 /* FOOTER */
+
 .footer {
     background-color: #2B190F;
     color: #FFF4E5;
@@ -494,6 +490,10 @@ a {
     color: #FFF4E5;
 }
 
+.footer-content a:hover {
+    color: #AAB78A;
+}
+
 .footer-brand h2 {
     font-family: Georgia, serif;
     font-size: 30px;
@@ -508,7 +508,9 @@ a {
 }
 
 /* PHONE SCREEN */
+
 @media screen and (max-width: 700px) {
+
     .header {
         flex-direction: column;
         gap: 15px;
@@ -521,26 +523,22 @@ a {
     }
 
     .hero,
-    .about,
     .cake-section {
         flex-direction: column;
     }
 
-    .hero-content,
+    .hero-c,
     .hero-picture,
-    .about-picture,
-    .about-text,
     .cake-picture,
     .cake-content {
         width: 100%;
     }
 
-    .hero-content h2 {
+    .hero-c h2 {
         font-size: 42px;
     }
 
     .hero-picture img,
-    .about-picture img,
     .cake-picture img {
         height: 240px;
     }
@@ -556,7 +554,7 @@ a {
     }
 
     .review-card {
-        width: auto;
+        width: 100%;
     }
 
     .feature-list {
@@ -575,5 +573,17 @@ a {
 
     .product-card {
         width: 100%;
+    }
+
+    .order-section {
+        padding: 35px 5%;
+    }
+
+    .order-form {
+        padding: 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
     }
 }
