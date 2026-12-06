@@ -29,6 +29,39 @@ filterButtons.forEach(function(button) {
 
 const cartStorageKey = "majoPanyaCart";
 
+// CLEAR CART AND FORM AFTER SUCCESSFUL SUBMISSION
+const urlParams = new URLSearchParams(window.location.search);
+
+if (urlParams.get("submitted") === "1") {
+
+    // Clear saved shopping cart
+    localStorage.removeItem(cartStorageKey);
+
+    // Reset checkout form
+    const submittedForm = document.getElementById("orderForm");
+
+    if (submittedForm) {
+        submittedForm.reset();
+    }
+
+    // Remove submitted parameter from URL
+    window.history.replaceState(
+        {},
+        document.title,
+        window.location.pathname
+    );
+}
+
+let cart = [];
+
+try {
+    cart = JSON.parse(localStorage.getItem(cartStorageKey)) || [];
+} catch (error) {
+    cart = [];
+}
+
+
+
 let cart = [];
 
 try {
@@ -142,10 +175,10 @@ document.querySelectorAll(".add-cart-button").forEach(function(button) {
 // CUSTOM CAKE PRICE SETTINGS
 
 const cakeBasePrices = {
-    "6":  { "1": 1200, "2": 2500, "3": 3800 },
-    "8":  { "1": 1800, "2": 3500, "3": 5200 },
-    "10": { "1": 2700, "2": 4800, "3": 6800 },
-    "12": { "1": 3800, "2": 6200, "3": 8500 }
+    "6":  { "1": 150, "2": 250, "3": 300 },
+    "8":  { "1": 300, "2": 390, "3": 499 },
+    "10": { "1": 500, "2": 600, "3": 800 },
+    "12": { "1": 900, "2": 1000, "3": 1500 }
 };
 
 const cakeFlavorPrices = {
