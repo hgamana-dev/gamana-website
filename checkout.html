@@ -51,6 +51,29 @@
 
                 <input type="hidden" name="_autoresponse"
                        value="Hello! Thank you for choosing Majo Panya! We have received your order successfully. Our bakery will contact you soon to confirm your order. Fly, Bake, Smile!">
+                
+                <input type="hidden" id="cartOrderSummary" name="Cart Order Summary">
+                <input type="hidden" id="cartOrderTotal" name="Order Total">
+
+                <div class="checkout-cart">
+                    <h3>Your Shopping Cart</h3>
+
+                    <p id="emptyCartMessage">
+                       Your cart is currently empty. You can add products from our
+                       <a href="menu.html">Menu</a>.
+                    </p>
+
+                    <div id="cartItems"></div>
+
+                    <div class="checkout-cart-total">
+                        <strong>Total:</strong>
+                        <strong id="cartTotal">₱0.00</strong>
+                    </div>
+
+                    <p class="cart-reminder">
+                        You can still order a custom cake or write additional product
+                        requests in the form below.</p>
+                </div>
 
                 <h3>Customer Information</h3>
 

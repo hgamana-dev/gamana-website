@@ -5,7 +5,7 @@ const filterButtons = document.querySelectorAll(".filter");
 const productCards = document.querySelectorAll(".product-card");
 
 filterButtons.forEach(function(button) {
-    button.addEventListener("click", function () {
+    button.addEventListener("click", function() {
         const selectedCategory = button.getAttribute("data-filter");
 
         filterButtons.forEach(function(item) {
@@ -30,6 +30,256 @@ filterButtons.forEach(function(button) {
 });
 
 
+// SHOPPING CART
+
+const cartStorageKey = "majoPanyaCart";
+
+let cart = [];
+
+try {
+    cart = JSON.parse(localStorage.getItem(cartStorageKey)) || [];
+} catch (error) {
+    cart = [];
+}
+
+function saveCart() {
+    localStorage.setItem(cartStorageKey, JSON.stringify(cart));
+}
+
+function getCartCount() {
+    let count = 0;
+
+    cart.forEach(function(item) {
+        count += item.quantity;
+    });
+
+    return count;
+}
+
+function getCartTotal() {
+    let total = 0;
+
+    cart.forEach(function(item) {
+        total += item.price * item.quantity;
+    });
+
+    return total;
+}
+
+function updateMenuCartCount() {
+    const menuCartCount = document.getElementById("menuCartCount");
+
+    if (menuCartCount) {
+        menuCartCount.textContent = getCartCount();
+    }
+}
+
+
+// ADD PRODUCTS TO CART
+
+const addCartButtons = document.querySelectorAll(".add-cart-button");
+
+addCartButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+
+        const productCard = button.closest(".product-card");
+
+        const productName =
+            productCard.querySelector("h3").textContent.trim();
+
+        const quantityInput =
+            productCard.querySelector(".cart-quantity");
+
+        const unitSelect =
+            productCard.querySelector(".cart-unit");
+
+        const quantity = Number(quantityInput.value);
+
+        if (!Number.isInteger(quantity) || quantity < 1) {
+            alert("Please enter a valid quantity.");
+            quantityInput.value = 1;
+            return;
+        }
+
+        let price;
+        let unit;
+
+        if (unitSelect) {
+
+            const selectedOption =
+                unitSelect.options[unitSelect.selectedIndex];
+
+            price = Number(selectedOption.getAttribute("data-price"));
+            unit = selectedOption.value;
+
+        } else {
+
+            price = Number(button.getAttribute("data-price"));
+            unit = button.getAttribute("data-unit");
+
+        }
+
+        const existingItem = cart.find(function(item) {
+            return item.name === productName && item.unit === unit;
+        });
+
+        if (existingItem) {
+            existingItem.quantity += quantity;
+        } else {
+            cart.push({
+                name: productName,
+                price: price,
+                unit: unit,
+                quantity: quantity
+            });
+        }
+
+        saveCart();
+        updateMenuCartCount();
+        renderCheckoutCart();
+
+        alert(productName + " has been added to your cart!");
+
+        quantityInput.value = 1;
+    });
+});
+
+
+// DISPLAY AND EDIT CART IN CHECKOUT
+
+function renderCheckoutCart() {
+
+    const cartItemsContainer = document.getElementById("cartItems");
+    const cartTotalDisplay = document.getElementById("cartTotal");
+    const emptyCartMessage = document.getElementById("emptyCartMessage");
+
+    if (!cartItemsContainer || !cartTotalDisplay) {
+        return;
+    }
+
+    cartItemsContainer.textContent = "";
+
+    if (cart.length === 0) {
+        emptyCartMessage.hidden = false;
+    } else {
+        emptyCartMessage.hidden = true;
+    }
+
+    cart.forEach(function(item, index) {
+
+        const itemRow = document.createElement("div");
+        itemRow.className = "checkout-cart-item";
+
+        const itemDetails = document.createElement("div");
+        itemDetails.className = "checkout-cart-details";
+
+        const itemName = document.createElement("strong");
+        itemName.textContent = item.name;
+
+        const itemPrice = document.createElement("p");
+        itemPrice.textContent =
+            "₱" + item.price.toFixed(2) + " / " + item.unit;
+
+        itemDetails.appendChild(itemName);
+        itemDetails.appendChild(itemPrice);
+
+        const quantityControls = document.createElement("div");
+        quantityControls.className = "cart-edit-controls";
+
+        const decreaseButton = document.createElement("button");
+        decreaseButton.type = "button";
+        decreaseButton.textContent = "−";
+        decreaseButton.setAttribute("data-action", "decrease");
+        decreaseButton.setAttribute("data-index", index);
+
+        const quantityDisplay = document.createElement("span");
+        quantityDisplay.textContent = item.quantity;
+
+        const increaseButton = document.createElement("button");
+        increaseButton.type = "button";
+        increaseButton.textContent = "+";
+        increaseButton.setAttribute("data-action", "increase");
+        increaseButton.setAttribute("data-index", index);
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.textContent = "Remove";
+        removeButton.className = "remove-cart-item";
+        removeButton.setAttribute("data-action", "remove");
+        removeButton.setAttribute("data-index", index);
+
+        quantityControls.appendChild(decreaseButton);
+        quantityControls.appendChild(quantityDisplay);
+        quantityControls.appendChild(increaseButton);
+        quantityControls.appendChild(removeButton);
+
+        const itemSubtotal = document.createElement("strong");
+        itemSubtotal.className = "cart-item-subtotal";
+        itemSubtotal.textContent =
+            "₱" + (item.price * item.quantity).toFixed(2);
+
+        itemRow.appendChild(itemDetails);
+        itemRow.appendChild(quantityControls);
+        itemRow.appendChild(itemSubtotal);
+
+        cartItemsContainer.appendChild(itemRow);
+    });
+
+    cartTotalDisplay.textContent = "₱" + getCartTotal().toFixed(2);
+
+    updateMenuCartCount();
+}
+
+
+// HANDLE CART QUANTITY AND REMOVE BUTTONS
+
+const cartItemsContainer = document.getElementById("cartItems");
+
+if (cartItemsContainer) {
+
+    cartItemsContainer.addEventListener("click", function(event) {
+
+        const button = event.target.closest("button");
+
+        if (!button) {
+            return;
+        }
+
+        const action = button.getAttribute("data-action");
+        const index = Number(button.getAttribute("data-index"));
+
+        if (!cart[index]) {
+            return;
+        }
+
+        if (action === "increase") {
+            cart[index].quantity += 1;
+        }
+
+        else if (action === "decrease") {
+            cart[index].quantity -= 1;
+
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+        }
+
+        else if (action === "remove") {
+            cart.splice(index, 1);
+        }
+
+        saveCart();
+        renderCheckoutCart();
+    });
+}
+
+
+// INITIAL CART DISPLAY
+
+updateMenuCartCount();
+renderCheckoutCart();
+
+
 // PAYMENT METHOD AND QR CODE DISPLAY
 
 const payment = document.getElementById("payment");
@@ -43,61 +293,48 @@ const paymentReceipt = document.getElementById("paymentReceipt");
 const directPaymentMessage =
     document.getElementById("directPaymentMessage");
 
-
 if (payment) {
 
     function updatePaymentDisplay() {
 
         const selectedPayment = payment.value;
 
-        // HIDE ALL PAYMENT DETAILS FIRST
-
         gcashDetails.hidden = true;
         mayaDetails.hidden = true;
         receiptGroup.hidden = true;
         directPaymentMessage.hidden = true;
 
-        // RECEIPT IS NOT REQUIRED BY DEFAULT
-
         paymentReceipt.required = false;
-
-        // SHOW GCASH DETAILS
 
         if (selectedPayment === "GCash") {
 
             gcashDetails.hidden = false;
             receiptGroup.hidden = false;
-
             paymentReceipt.required = true;
-        }
 
-        // SHOW MAYA DETAILS
+        }
 
         else if (selectedPayment === "Maya") {
 
             mayaDetails.hidden = false;
             receiptGroup.hidden = false;
-
             paymentReceipt.required = true;
-        }
 
-        // SHOW DIRECT PAYMENT MESSAGE
+        }
 
         else if (selectedPayment === "Direct Payment at Bakery") {
 
             directPaymentMessage.hidden = false;
-
-            // Remove any previously selected online receipt
             paymentReceipt.value = "";
+
         }
     }
 
     payment.addEventListener("change", updatePaymentDisplay);
 
-    // SET THE CORRECT DISPLAY WHEN THE PAGE LOADS
-
     updatePaymentDisplay();
 }
+
 
 // PICKUP AND DELIVERY DISPLAY
 
@@ -109,24 +346,17 @@ const purok = document.getElementById("purok");
 const barangay = document.getElementById("barangay");
 const municipality = document.getElementById("municipality");
 
-
 if (deliveryMethod) {
 
     function updateDeliveryDisplay() {
 
         const selectedMethod = deliveryMethod.value;
 
-        // HIDE DELIVERY DETAILS FIRST
-
         deliveryDetails.hidden = true;
-
-        // ADDRESS FIELDS ARE NOT REQUIRED BY DEFAULT
 
         purok.required = false;
         barangay.required = false;
         municipality.required = false;
-
-        // SHOW DELIVERY ADDRESS FIELDS
 
         if (selectedMethod === "Delivery") {
 
@@ -137,8 +367,6 @@ if (deliveryMethod) {
             municipality.required = true;
 
         }
-
-        // CLEAR ADDRESS FIELDS WHEN PICKUP IS SELECTED
 
         else if (selectedMethod === "Pick Up at Store") {
 
@@ -151,17 +379,15 @@ if (deliveryMethod) {
 
     deliveryMethod.addEventListener("change", updateDeliveryDisplay);
 
-    // SET THE CORRECT DISPLAY WHEN THE PAGE LOADS
-
     updateDeliveryDisplay();
 }
+
 
 // FOR ORDER FORM MESSAGE
 
 const orderForm = document.getElementById("orderForm");
 
 const formMessage = document.getElementById("formMessage");
-
 
 if (orderForm) {
 
@@ -225,7 +451,6 @@ if (orderForm) {
 
 
         // CHECK TOTAL FILE SIZE
-        // FORMSUBMIT LIMIT: 10 MB TOTAL
 
         const referenceImage =
             document.getElementById("referenceImage");
@@ -253,6 +478,38 @@ if (orderForm) {
 
             return;
         }
+
+
+        // ADD CART DETAILS TO THE EMAIL
+
+        const cartSummaryInput =
+            document.getElementById("cartOrderSummary");
+
+        const cartTotalInput =
+            document.getElementById("cartOrderTotal");
+
+        let orderSummary = "";
+
+        cart.forEach(function(item) {
+
+            orderSummary +=
+                item.name +
+                " - " +
+                item.quantity +
+                " " +
+                item.unit +
+                " - ₱" +
+                (item.price * item.quantity).toFixed(2) +
+                "\n";
+
+        });
+
+        if (cart.length === 0) {
+            orderSummary = "No products selected from the menu.";
+        }
+
+        cartSummaryInput.value = orderSummary;
+        cartTotalInput.value = "₱" + getCartTotal().toFixed(2);
 
 
         // SHOW SUBMISSION MESSAGE
