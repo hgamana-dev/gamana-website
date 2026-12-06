@@ -1,5 +1,4 @@
-
-// FILTERING THE PRODUCT
+// MAJO PANYA - PRODUCT FILTER
 
 const filterButtons = document.querySelectorAll(".filter");
 const productCards = document.querySelectorAll(".product-card");
@@ -15,22 +14,18 @@ filterButtons.forEach(function(button) {
         button.classList.add("active");
 
         productCards.forEach(function(card) {
-            const productCategory = card.getAttribute("data-category");
+            const category = card.getAttribute("data-category");
 
-            if (
-                selectedCategory === "all" ||
-                selectedCategory === productCategory
-            ) {
-                card.style.display = "block";
-            } else {
-                card.style.display = "none";
-            }
+            card.style.display =
+                selectedCategory === "all" || selectedCategory === category
+                ? "block"
+                : "none";
         });
     });
 });
 
 
-// SHOPPING CART
+// SHOPPING CART STORAGE
 
 const cartStorageKey = "majoPanyaCart";
 
@@ -47,57 +42,54 @@ function saveCart() {
 }
 
 function getCartCount() {
-    let count = 0;
-
-    cart.forEach(function(item) {
-        count += item.quantity;
-    });
-
-    return count;
+    return cart.reduce(function(total, item) {
+        return total + item.quantity;
+    }, 0);
 }
 
 function getCartTotal() {
-    let total = 0;
+    return cart.reduce(function(total, item) {
+        return total + item.price * item.quantity;
+    }, 0);
+}
 
-    cart.forEach(function(item) {
-        total += item.price * item.quantity;
+function money(amount) {
+    return "₱" + Number(amount).toLocaleString("en-PH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
     });
-
-    return total;
 }
 
 function updateMenuCartCount() {
-    const menuCartCount = document.getElementById("menuCartCount");
+    const count = document.getElementById("menuCartCount");
 
-    if (menuCartCount) {
-        menuCartCount.textContent = getCartCount();
+    if (count) {
+        count.textContent = getCartCount();
     }
 }
 
 
-// ADD PRODUCTS TO CART
+// ADD MENU PRODUCTS TO CART
+// Quantity defaults to ONE.
 
-const addCartButtons = document.querySelectorAll(".add-cart-button");
+document.querySelectorAll(".add-cart-button").forEach(function(button) {
 
-addCartButtons.forEach(function(button) {
     button.addEventListener("click", function() {
 
-        const productCard = button.closest(".product-card");
+        const card = button.closest(".product-card");
 
-        const productName =
-            productCard.querySelector("h3").textContent.trim();
+        if (!card) return;
 
-        const quantityInput =
-            productCard.querySelector(".cart-quantity");
+        const name = card.querySelector("h3").textContent.trim();
+        const quantityInput = card.querySelector(".cart-quantity");
+        const unitSelect = card.querySelector(".cart-unit");
 
-        const unitSelect =
-            productCard.querySelector(".cart-unit");
-
-        const quantity = Number(quantityInput.value);
+        const quantity = quantityInput
+            ? Number(quantityInput.value)
+            : 1;
 
         if (!Number.isInteger(quantity) || quantity < 1) {
             alert("Please enter a valid quantity.");
-            quantityInput.value = 1;
             return;
         }
 
@@ -105,29 +97,32 @@ addCartButtons.forEach(function(button) {
         let unit;
 
         if (unitSelect) {
+            const option = unitSelect.options[unitSelect.selectedIndex];
 
-            const selectedOption =
-                unitSelect.options[unitSelect.selectedIndex];
-
-            price = Number(selectedOption.getAttribute("data-price"));
-            unit = selectedOption.value;
-
+            price = Number(option.getAttribute("data-price"));
+            unit = unitSelect.value;
         } else {
-
             price = Number(button.getAttribute("data-price"));
-            unit = button.getAttribute("data-unit");
-
+            unit = button.getAttribute("data-unit") || "piece";
         }
 
-        const existingItem = cart.find(function(item) {
-            return item.name === productName && item.unit === unit;
+        if (!Number.isFinite(price) || price <= 0) {
+            alert("The product price is missing. Please check this product.");
+            return;
+        }
+
+        const existing = cart.find(function(item) {
+            return item.type === "product" &&
+                   item.name === name &&
+                   item.unit === unit;
         });
 
-        if (existingItem) {
-            existingItem.quantity += quantity;
+        if (existing) {
+            existing.quantity += quantity;
         } else {
             cart.push({
-                name: productName,
+                type: "product",
+                name: name,
                 price: price,
                 unit: unit,
                 quantity: quantity
@@ -135,103 +130,326 @@ addCartButtons.forEach(function(button) {
         }
 
         saveCart();
-        updateMenuCartCount();
         renderCheckoutCart();
+        updateMenuCartCount();
 
-        alert(productName + " has been added to your cart!");
-
-        quantityInput.value = 1;
+        alert(name + " has been added to your cart!");
     });
+
 });
 
 
-// DISPLAY AND EDIT CART IN CHECKOUT
+// CUSTOM CAKE PRICE SETTINGS
 
-function renderCheckoutCart() {
+const cakeBasePrices = {
+    "6":  { "1": 1200, "2": 2500, "3": 3800 },
+    "8":  { "1": 1800, "2": 3500, "3": 5200 },
+    "10": { "1": 2700, "2": 4800, "3": 6800 },
+    "12": { "1": 3800, "2": 6200, "3": 8500 }
+};
 
-    const cartItemsContainer = document.getElementById("cartItems");
-    const cartTotalDisplay = document.getElementById("cartTotal");
-    const emptyCartMessage = document.getElementById("emptyCartMessage");
+const cakeFlavorPrices = {
+    "Vanilla": 0,
+    "Chocolate": 100,
+    "Mocha": 100,
+    "Strawberry": 150,
+    "Ube": 150,
+    "Red Velvet": 200
+};
 
-    if (!cartItemsContainer || !cartTotalDisplay) {
+function getSelectedCakeAddons() {
+    const selected = [];
+
+    document.querySelectorAll(".cake-addon-option:checked")
+        .forEach(function(option) {
+            selected.push({
+                name: option.value,
+                price: Number(option.dataset.price)
+            });
+        });
+
+    return selected;
+}
+
+function calculateCakePrice() {
+
+    const flavor = document.getElementById("cakeFlavor");
+    const size = document.getElementById("cakeSize");
+    const tiers = document.getElementById("cakeTiers");
+
+    if (!flavor || !size || !tiers) {
+        return null;
+    }
+
+    if (!flavor.value || !size.value || !tiers.value) {
+        return null;
+    }
+
+    const basePrice = cakeBasePrices[size.value][tiers.value];
+    const flavorPrice = cakeFlavorPrices[flavor.value] || 0;
+    const addons = getSelectedCakeAddons();
+
+    const addonTotal = addons.reduce(function(total, addon) {
+        return total + addon.price;
+    }, 0);
+
+    return {
+        flavor: flavor.value,
+        size: size.value,
+        tiers: tiers.value,
+        basePrice: basePrice,
+        flavorPrice: flavorPrice,
+        addons: addons,
+        addonTotal: addonTotal,
+        total: basePrice + flavorPrice + addonTotal
+    };
+}
+
+
+// LIVE CAKE PRICE DISPLAY
+
+function updateCakePriceDisplay() {
+
+    const breakdown = document.getElementById("cakePriceBreakdown");
+    const totalDisplay = document.getElementById("cakeCalculatedPrice");
+
+    if (!breakdown || !totalDisplay) return;
+
+    const cake = calculateCakePrice();
+
+    if (!cake) {
+        breakdown.textContent =
+            "Select a flavor, size, and number of tiers to calculate the price.";
+
+        totalDisplay.textContent = money(0);
         return;
     }
 
-    cartItemsContainer.textContent = "";
+    let html = "";
 
-    if (cart.length === 0) {
-        emptyCartMessage.hidden = false;
-    } else {
-        emptyCartMessage.hidden = true;
+    html += "<p>Base cake (" + cake.size + "-inch, " +
+            cake.tiers + " tier/s): <strong>" +
+            money(cake.basePrice) + "</strong></p>";
+
+    html += "<p>" + cake.flavor + " flavor: <strong>" +
+            money(cake.flavorPrice) + "</strong></p>";
+
+    cake.addons.forEach(function(addon) {
+        html += "<p>" + addon.name + ": <strong>" +
+                money(addon.price) + "</strong></p>";
+    });
+
+    breakdown.innerHTML = html;
+    totalDisplay.textContent = money(cake.total);
+}
+
+[
+    "cakeFlavor",
+    "cakeSize",
+    "cakeTiers"
+].forEach(function(id) {
+    const field = document.getElementById(id);
+
+    if (field) {
+        field.addEventListener("change", updateCakePriceDisplay);
+    }
+});
+
+document.querySelectorAll(".cake-addon-option").forEach(function(option) {
+    option.addEventListener("change", updateCakePriceDisplay);
+});
+
+updateCakePriceDisplay();
+
+
+// ADD CUSTOM CAKE TO CART
+
+const addCakeButton = document.getElementById("addCakeToCart");
+
+if (addCakeButton) {
+
+    addCakeButton.addEventListener("click", function() {
+
+        const cake = calculateCakePrice();
+        const message = document.getElementById("cakeCartMessage");
+
+        if (!cake) {
+            message.textContent =
+                "Please select the cake flavor, size, and number of tiers.";
+
+            message.style.color = "red";
+            return;
+        }
+
+        const description =
+            document.getElementById("cakeDescription").value.trim();
+
+        if (!description) {
+            message.textContent =
+                "Please describe your desired cake design first.";
+
+            message.style.color = "red";
+            document.getElementById("cakeDescription").focus();
+            return;
+        }
+
+        const cakeName = cake.size + "-inch " +
+                         cake.flavor + " cake (" +
+                         cake.tiers + " tier/s)";
+
+        const addonNames = cake.addons.map(function(addon) {
+            return addon.name;
+        });
+
+        const cakeDetails = {
+            flavor: cake.flavor,
+            size: cake.size,
+            tiers: cake.tiers,
+            description: description,
+            addons: addonNames,
+            basePrice: cake.basePrice,
+            flavorPrice: cake.flavorPrice,
+            addonTotal: cake.addonTotal
+        };
+
+        cart.push({
+            type: "cake",
+            name: cakeName,
+            price: cake.total,
+            unit: "cake",
+            quantity: 1,
+            details: cakeDetails
+        });
+
+        saveCart();
+        renderCheckoutCart();
+        updateMenuCartCount();
+
+        message.textContent =
+            "Your custom cake has been added to your cart for " +
+            money(cake.total) + ".";
+
+        message.style.color = "#536B3D";
+    });
+
+}
+
+
+// DISPLAY CART IN CHECKOUT
+
+function renderCheckoutCart() {
+
+    const container = document.getElementById("cartItems");
+    const totalDisplay = document.getElementById("cartTotal");
+    const emptyMessage = document.getElementById("emptyCartMessage");
+
+    if (!container || !totalDisplay) return;
+
+    container.textContent = "";
+
+    if (emptyMessage) {
+        emptyMessage.hidden = cart.length > 0;
     }
 
     cart.forEach(function(item, index) {
 
-        const itemRow = document.createElement("div");
-        itemRow.className = "checkout-cart-item";
+        const row = document.createElement("div");
+        row.className = "checkout-cart-item";
 
-        const itemDetails = document.createElement("div");
-        itemDetails.className = "checkout-cart-details";
+        const details = document.createElement("div");
+        details.className = "checkout-cart-details";
 
-        const itemName = document.createElement("strong");
-        itemName.textContent = item.name;
+        const name = document.createElement("strong");
+        name.textContent = item.name;
 
-        const itemPrice = document.createElement("p");
-        itemPrice.textContent =
-            "₱" + item.price.toFixed(2) + " / " + item.unit;
+        const price = document.createElement("p");
+        price.textContent = money(item.price) + " / " + item.unit;
 
-        itemDetails.appendChild(itemName);
-        itemDetails.appendChild(itemPrice);
+        details.appendChild(name);
+        details.appendChild(price);
 
-        const quantityControls = document.createElement("div");
-        quantityControls.className = "cart-edit-controls";
+        if (item.type === "cake" && item.details) {
 
-        const decreaseButton = document.createElement("button");
-        decreaseButton.type = "button";
-        decreaseButton.textContent = "−";
-        decreaseButton.setAttribute("data-action", "decrease");
-        decreaseButton.setAttribute("data-index", index);
+            const cakeInfo = document.createElement("p");
 
-        const quantityDisplay = document.createElement("span");
-        quantityDisplay.textContent = item.quantity;
+            cakeInfo.textContent =
+                "Add-ons: " +
+                (item.details.addons.length
+                    ? item.details.addons.join(", ")
+                    : "None") +
+                ". Design: " + item.details.description;
 
-        const increaseButton = document.createElement("button");
-        increaseButton.type = "button";
-        increaseButton.textContent = "+";
-        increaseButton.setAttribute("data-action", "increase");
-        increaseButton.setAttribute("data-index", index);
+            details.appendChild(cakeInfo);
+        }
 
-        const removeButton = document.createElement("button");
-        removeButton.type = "button";
-        removeButton.textContent = "Remove";
-        removeButton.className = "remove-cart-item";
-        removeButton.setAttribute("data-action", "remove");
-        removeButton.setAttribute("data-index", index);
+        const controls = document.createElement("div");
+        controls.className = "cart-edit-controls";
 
-        quantityControls.appendChild(decreaseButton);
-        quantityControls.appendChild(quantityDisplay);
-        quantityControls.appendChild(increaseButton);
-        quantityControls.appendChild(removeButton);
+        const decrease = document.createElement("button");
+        decrease.type = "button";
+        decrease.textContent = "−";
+        decrease.dataset.action = "decrease";
+        decrease.dataset.index = index;
+        decrease.setAttribute("aria-label", "Decrease quantity");
 
-        const itemSubtotal = document.createElement("strong");
-        itemSubtotal.className = "cart-item-subtotal";
-        itemSubtotal.textContent =
-            "₱" + (item.price * item.quantity).toFixed(2);
+        const quantity = document.createElement("span");
+        quantity.textContent = item.quantity;
 
-        itemRow.appendChild(itemDetails);
-        itemRow.appendChild(quantityControls);
-        itemRow.appendChild(itemSubtotal);
+        const increase = document.createElement("button");
+        increase.type = "button";
+        increase.textContent = "+";
+        increase.dataset.action = "increase";
+        increase.dataset.index = index;
+        increase.setAttribute("aria-label", "Increase quantity");
 
-        cartItemsContainer.appendChild(itemRow);
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Remove";
+        remove.className = "remove-cart-item";
+        remove.dataset.action = "remove";
+        remove.dataset.index = index;
+
+        controls.appendChild(decrease);
+        controls.appendChild(quantity);
+        controls.appendChild(increase);
+        controls.appendChild(remove);
+
+        const subtotal = document.createElement("strong");
+        subtotal.className = "cart-item-subtotal";
+        subtotal.textContent = money(item.price * item.quantity);
+
+        row.appendChild(details);
+        row.appendChild(controls);
+        row.appendChild(subtotal);
+
+        container.appendChild(row);
     });
 
-    cartTotalDisplay.textContent = "₱" + getCartTotal().toFixed(2);
+    totalDisplay.textContent = money(getCartTotal());
 
     updateMenuCartCount();
+    updateProductsTextarea();
+}
+
+// AUTOMATIC PRODUCTS TEXTAREA
+
+
+function updateProductsTextarea() {
+
+    const productsField = document.getElementById("products");
+
+    if (!productsField) return;
+
+    const productLines = cart.map(function(item) {
+        return item.name + " x " + item.quantity +
+               " - " + money(item.price * item.quantity);
+    });
+
+    productsField.value = productLines.join("\n");
 }
 
 
-// HANDLE CART QUANTITY AND REMOVE BUTTONS
+// CART QUANTITY AND REMOVE CONTROLS
 
 const cartItemsContainer = document.getElementById("cartItems");
 
@@ -241,22 +459,18 @@ if (cartItemsContainer) {
 
         const button = event.target.closest("button");
 
-        if (!button) {
-            return;
-        }
+        if (!button) return;
 
-        const action = button.getAttribute("data-action");
-        const index = Number(button.getAttribute("data-index"));
+        const action = button.dataset.action;
+        const index = Number(button.dataset.index);
 
-        if (!cart[index]) {
-            return;
-        }
+        if (!cart[index]) return;
 
         if (action === "increase") {
             cart[index].quantity += 1;
         }
 
-        else if (action === "decrease") {
+        if (action === "decrease") {
             cart[index].quantity -= 1;
 
             if (cart[index].quantity <= 0) {
@@ -264,40 +478,79 @@ if (cartItemsContainer) {
             }
         }
 
-        else if (action === "remove") {
+        if (action === "remove") {
             cart.splice(index, 1);
         }
 
         saveCart();
         renderCheckoutCart();
     });
+
 }
+
 
 
 // INITIAL CART DISPLAY
 
-updateMenuCartCount();
 renderCheckoutCart();
+updateMenuCartCount();
 
 
-// PAYMENT METHOD AND QR CODE DISPLAY
+// SHOW CAKE BUILDER ONLY WHEN NEEDED
+
+const orderType = document.getElementById("orderType");
+const cakeBuilder = document.getElementById("cakeBuilder");
+
+function updateCakeBuilderDisplay() {
+
+    if (!orderType || !cakeBuilder) return;
+
+    const selected = orderType.value.toLowerCase();
+
+    const needsCake = selected.includes("custom cake");
+
+    cakeBuilder.hidden = !needsCake;
+
+    const cakeFields = [
+        document.getElementById("cakeFlavor"),
+        document.getElementById("cakeSize"),
+        document.getElementById("cakeTiers"),
+        document.getElementById("cakeDescription")
+    ];
+
+    cakeFields.forEach(function(field) {
+        if (field) {
+            field.required = needsCake;
+        }
+    });
+
+    const eventDate = document.getElementById("eventDate");
+
+    if (eventDate) {
+        eventDate.required = needsCake;
+    }
+}
+
+if (orderType) {
+    orderType.addEventListener("change", updateCakeBuilderDisplay);
+    updateCakeBuilderDisplay();
+}
+
+
+
+// PAYMENT METHOD AND QR DISPLAY
 
 const payment = document.getElementById("payment");
-
 const gcashDetails = document.getElementById("gcashDetails");
 const mayaDetails = document.getElementById("mayaDetails");
-
 const receiptGroup = document.getElementById("receiptGroup");
 const paymentReceipt = document.getElementById("paymentReceipt");
-
 const directPaymentMessage =
     document.getElementById("directPaymentMessage");
 
 if (payment) {
 
     function updatePaymentDisplay() {
-
-        const selectedPayment = payment.value;
 
         gcashDetails.hidden = true;
         mayaDetails.hidden = true;
@@ -306,32 +559,25 @@ if (payment) {
 
         paymentReceipt.required = false;
 
-        if (selectedPayment === "GCash") {
-
+        if (payment.value === "GCash") {
             gcashDetails.hidden = false;
             receiptGroup.hidden = false;
             paymentReceipt.required = true;
-
         }
 
-        else if (selectedPayment === "Maya") {
-
+        else if (payment.value === "Maya") {
             mayaDetails.hidden = false;
             receiptGroup.hidden = false;
             paymentReceipt.required = true;
-
         }
 
-        else if (selectedPayment === "Direct Payment at Bakery") {
-
+        else if (payment.value === "Direct Payment at Bakery") {
             directPaymentMessage.hidden = false;
             paymentReceipt.value = "";
-
         }
     }
 
     payment.addEventListener("change", updatePaymentDisplay);
-
     updatePaymentDisplay();
 }
 
@@ -339,7 +585,6 @@ if (payment) {
 // PICKUP AND DELIVERY DISPLAY
 
 const deliveryMethod = document.getElementById("deliveryMethod");
-
 const deliveryDetails = document.getElementById("deliveryDetails");
 
 const purok = document.getElementById("purok");
@@ -350,110 +595,96 @@ if (deliveryMethod) {
 
     function updateDeliveryDisplay() {
 
-        const selectedMethod = deliveryMethod.value;
+        const isDelivery = deliveryMethod.value === "Delivery";
 
-        deliveryDetails.hidden = true;
+        deliveryDetails.hidden = !isDelivery;
 
-        purok.required = false;
-        barangay.required = false;
-        municipality.required = false;
+        purok.required = isDelivery;
+        barangay.required = isDelivery;
+        municipality.required = isDelivery;
 
-        if (selectedMethod === "Delivery") {
-
-            deliveryDetails.hidden = false;
-
-            purok.required = true;
-            barangay.required = true;
-            municipality.required = true;
-
-        }
-
-        else if (selectedMethod === "Pick Up at Store") {
-
+        if (!isDelivery) {
             purok.value = "";
             barangay.value = "";
             municipality.value = "";
-
         }
     }
 
     deliveryMethod.addEventListener("change", updateDeliveryDisplay);
-
     updateDeliveryDisplay();
 }
 
 
-// FOR ORDER FORM MESSAGE
+// ORDER FORM SUBMISSION AND VALIDATION
 
 const orderForm = document.getElementById("orderForm");
-
-const formMessage = document.getElementById("formMessage");
 
 if (orderForm) {
 
     orderForm.addEventListener("submit", function(event) {
 
-        const customerName =
-            document.getElementById("customerName").value;
+        const formMessage = document.getElementById("formMessage");
+        const submitButton = document.getElementById("submitBtn");
 
-        const cakeDescription =
-            document.getElementById("cakeDescription").value;
+        const selectedOrder = orderType.value.toLowerCase();
+        const includesCake = selectedOrder.includes("custom cake");
 
-        const orderType =
-            document.getElementById("orderType").value;
-
-        const submitBtn =
-            document.getElementById("submitBtn");
-
-
-        // CHECK CUSTOM CAKE DESCRIPTION
-
-        if (
-            orderType.toLowerCase().includes("custom cake") &&
-            cakeDescription.trim() === ""
-        ) {
-
+        if (cart.length === 0) {
             event.preventDefault();
 
             formMessage.textContent =
-                "Please describe the cake design you want.";
+                "Your cart is empty. Please add products or a custom cake before submitting.";
 
             formMessage.style.color = "red";
-
             return;
         }
 
+        if (includesCake) {
 
-        // CHECK PAYMENT RECEIPT
+            const cakeInCart = cart.some(function(item) {
+                return item.type === "cake";
+            });
 
-        const selectedPayment =
-            document.getElementById("payment").value;
-
-        if (
-            selectedPayment === "GCash" ||
-            selectedPayment === "Maya"
-        ) {
-
-            if (!paymentReceipt.files.length) {
-
+            if (!cakeInCart) {
                 event.preventDefault();
 
                 formMessage.textContent =
-                    "Please upload your payment receipt before submitting.";
+                    "Please configure your cake and add it to your cart.";
 
                 formMessage.style.color = "red";
-
-                paymentReceipt.focus();
-
                 return;
             }
         }
 
+        if (!includesCake && cart.some(function(item) {
+            return item.type === "cake";
+        })) {
+            event.preventDefault();
 
-        // CHECK TOTAL FILE SIZE
+            formMessage.textContent =
+                "Your cart contains a custom cake. Please select Custom Cake or Both as your order type.";
 
-        const referenceImage =
-            document.getElementById("referenceImage");
+            formMessage.style.color = "red";
+            return;
+        }
+
+        const selectedPayment = payment.value;
+
+        if (
+            (selectedPayment === "GCash" || selectedPayment === "Maya") &&
+            !paymentReceipt.files.length
+        ) {
+            event.preventDefault();
+
+            formMessage.textContent =
+                "Please upload your payment receipt before submitting.";
+
+            formMessage.style.color = "red";
+            paymentReceipt.focus();
+            return;
+        }
+
+        const referenceImage = document.getElementById("referenceImage");
 
         let totalFileSize = 0;
 
@@ -465,72 +696,64 @@ if (orderForm) {
             totalFileSize += paymentReceipt.files[0].size;
         }
 
-        const maximumFileSize = 10 * 1024 * 1024;
-
-        if (totalFileSize > maximumFileSize) {
-
+        if (totalFileSize > 10 * 1024 * 1024) {
             event.preventDefault();
 
             formMessage.textContent =
                 "Your uploaded files exceed the 10 MB total limit. Please choose smaller files.";
 
             formMessage.style.color = "red";
-
             return;
         }
 
+        const summary = cart.map(function(item) {
 
-        // ADD CART DETAILS TO THE EMAIL
+            let line = item.name +
+                       " x " + item.quantity +
+                       " - " + money(item.price * item.quantity);
 
-        const cartSummaryInput =
-            document.getElementById("cartOrderSummary");
+            if (item.type === "cake" && item.details) {
+                line += "\nFlavor: " + item.details.flavor;
+                line += "\nSize: " + item.details.size + " inches";
+                line += "\nTiers: " + item.details.tiers;
+                line += "\nDesign: " + item.details.description;
+                line += "\nAdd-ons: " +
+                    (item.details.addons.length
+                        ? item.details.addons.join(", ")
+                        : "None");
+            }
 
-        const cartTotalInput =
-            document.getElementById("cartOrderTotal");
+            return line;
 
-        let orderSummary = "";
+        }).join("\n\n");
 
-        cart.forEach(function(item) {
+        document.getElementById("cartOrderSummary").value = summary;
+        document.getElementById("cartOrderTotal").value =
+            money(getCartTotal());
 
-            orderSummary +=
-                item.name +
-                " - " +
-                item.quantity +
-                " " +
-                item.unit +
-                " - ₱" +
-                (item.price * item.quantity).toFixed(2) +
-                "\n";
-
+        const cakeItems = cart.filter(function(item) {
+            return item.type === "cake";
         });
 
-        if (cart.length === 0) {
-            orderSummary = "No products selected from the menu.";
-        }
+        document.getElementById("cakeOrderDetails").value =
+            cakeItems.map(function(item) {
+                return item.name + " | " +
+                       item.details.description + " | Add-ons: " +
+                       (item.details.addons.join(", ") || "None");
+            }).join("\n");
 
-        cartSummaryInput.value = orderSummary;
-        cartTotalInput.value = "₱" + getCartTotal().toFixed(2);
-
-
-        // SHOW SUBMISSION MESSAGE
+        document.getElementById("cakeOrderPrice").value =
+            money(cakeItems.reduce(function(total, item) {
+                return total + item.price * item.quantity;
+            }, 0));
 
         formMessage.textContent =
-            "Thank you, " + customerName +
-            "! Your order is being submitted. Please wait.";
+            "Your order is being submitted. Please wait.";
 
         formMessage.style.color = "#593923";
 
-
-        // CHANGE BUTTON TEXT
-
-        if (submitBtn) {
-
-            submitBtn.textContent = "Sending Order...";
-            submitBtn.disabled = true;
-
-        }
-
-        // FORMSUBMIT WILL PROCESS THE FORM
+        submitButton.textContent = "Sending Order...";
+        submitButton.disabled = true;
 
     });
 

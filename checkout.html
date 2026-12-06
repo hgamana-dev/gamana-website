@@ -54,7 +54,10 @@
                 
                 <input type="hidden" id="cartOrderSummary" name="Cart Order Summary">
                 <input type="hidden" id="cartOrderTotal" name="Order Total">
-
+                
+                <input type="hidden" id="cakeOrderDetails" name="Custom Cake Details">
+                <input type="hidden" id="cakeOrderPrice" name="Custom Cake Price">
+                
                 <div class="checkout-cart">
                     <h3>Your Shopping Cart</h3>
 
@@ -104,77 +107,169 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="products">Product name/s and quantity</label>
+                    <label for="products">Products and Quantity</label>
                     <textarea id="products" name="Products and Quantity"
-                              rows="3"
-                              placeholder="Example: 10 pandesal, 5 Spanish bread"></textarea>
+                              rows="3" readonly
+                              placeholder="Your selected cart items will appear here automatically.""></textarea>
+                    <small>
+                        Products are automatically listed from your shopping cart.
+                        Adjust quantities in the cart above.
+                    </small>
                 </div>
 
                 <h3 class="form-subheading">Custom Cake Details (if applicable)</h3>
 
+                <div class="cake-builder" id="cakeBuilder">
 
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="cakeFlavor">Preferred Cake Flavor</label>
+                    <p class="cake-builder-note">
+                        Select your cake requirements below. The price will
+                        automatically update before you add the cake to your cart.
+                    </p>
 
-                    <select id="cakeFlavor" name="Cake Flavor">
-                        <option value="">Select cake flavor</option>
-                        <option value="Vanilla">Vanilla</option>
-                        <option value="Chocolate">Chocolate</option>
-                        <option value="Red Velvet">Red Velvet</option>
-                        <option value="Strawberry">Strawberry</option>
-                        <option value="Mocha">Mocha</option>
-                        <option value="Ube">Ube</option>
-                    </select>
-                </div>
+                    <div class="form-row">
 
-                <div class="form-group">
-                    <label for="cakeSize">Preferred Cake Size</label>
+                        <div class="form-group">
+                            <label for="cakeFlavor">Preferred Cake Flavor</label>
+                            <select id="cakeFlavor" name="Cake Flavor">
+                                <option value="">Select cake flavor</option>
+                                <option value="Vanilla">Vanilla (+₱0)</option>
+                                <option value="Chocolate">Chocolate (+₱100)</option>
+                                <option value="Red Velvet">Red Velvet (+₱200)</option>
+                                <option value="Strawberry">Strawberry (+₱150)</option>
+                                <option value="Mocha">Mocha (+₱100)</option>
+                                <option value="Ube">Ube (+₱150)</option>
+                            </select>
+                        </div>
 
-                    <select id="cakeSize" name="Cake Size">
-                        <option value="">Select cake size</option>
-                        <option value="6 inches">6 inches</option>
-                        <option value="8 inches">8 inches</option>
-                        <option value="10 inches">10 inches</option>
-                        <option value="12 inches">12 inches</option>
-                    </select>
-                </div>
-            </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="cakeTiers">Number of Tiers</label>
-                        <select id="cakeTiers" name="Number of Tiers">
-                            <option value="">Select number of tiers</option>
-                            <option>Single tier</option>
-                            <option>2 tiers</option>
-                            <option>3 tiers</option>
-                            <option>Other / please discuss with me</option>
-                        </select>
+                        <div class="form-group">
+                            <label for="cakeSize">Preferred Cake Size</label>
+                            <select id="cakeSize" name="Cake Size">
+                                <option value="">Select cake size</option>
+                                <option value="6">6 inches</option>
+                                <option value="8">8 inches</option>
+                                <option value="10">10 inches</option>
+                                <option value="12">12 inches</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="cakeTiers">Number of Tiers</label>
+                            <select id="cakeTiers" name="Number of Tiers">
+                                <option value="">Select number of tiers</option>
+                                <option value="1">1 tier</option>
+                                <option value="2">2 tiers</option>
+                                <option value="3">3 tiers</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventDate">Preferred Event / Pickup Date *</label>
+                            <input type="date" id="eventDate"
+                                   name="Event / Pickup Date">
+                        </div>
+
+                    </div>
+
+                    <h4 class="cake-addons-title">Choose Your Cake Decorations</h4>
+
+                    <div class="cake-addon-list">
+
+                        <label class="cake-addon">
+                            <input type="checkbox" class="cake-addon-option"
+                                   value="Colored buttercream" data-price="100">
+                            <span>Colored buttercream</span>
+                            <strong>+₱100</strong>
+                        </label>
+
+                        <label class="cake-addon">
+                            <input type="checkbox" class="cake-addon-option"
+                                   value="Chocolate drip" data-price="150">
+                            <span>Chocolate drip</span>
+                            <strong>+₱150</strong>
+                        </label>
+
+                        <label class="cake-addon">
+                            <input type="checkbox" class="cake-addon-option"
+                                   value="Printed cake topper" data-price="150">
+                            <span>Printed cake topper</span>
+                            <strong>+₱150</strong>
+                        </label>
+
+                        <label class="cake-addon">
+                            <input type="checkbox" class="cake-addon-option"
+                                   value="Fondant name or small decorations" data-price="250">
+                            <span>Fondant name or small decorations</span>
+                            <strong>+₱250</strong>
+                        </label>
+
+                        <label class="cake-addon">
+                            <input type="checkbox" class="cake-addon-option"
+                                   value="Fresh flower decoration" data-price="300">
+                            <span>Fresh flower decoration</span>
+                            <strong>+₱300</strong>
+                        </label>
+
+                        <label class="cake-addon">
+                            <input type="checkbox" class="cake-addon-option"
+                                   value="Customized fondant figure" data-price="500">
+                            <span>Customized fondant figure</span>
+                            <strong>+₱500</strong>
+                        </label>
+
+                        <label class="cake-addon">
+                            <input type="checkbox" class="cake-addon-option"
+                                   value="Detailed fondant decorations" data-price="800">
+                            <span>Detailed fondant decorations</span>
+                            <strong>+₱800</strong>
+                        </label>
+
                     </div>
 
                     <div class="form-group">
-                        <label for="eventDate">Preferred Event / Pickup Date *</label>
-                        <input type="date" id="eventDate"
-                               name="Event / Pickup Date" required>
+                        <label for="cakeDescription">Describe Your Dream Cake *</label>
+                        <textarea id="cakeDescription"
+                                  name="Cake Design Description"
+                                  rows="5"
+                                  placeholder="Describe your cake theme, colors, decorations, message, and other special requests."></textarea>
                     </div>
+
+                    <div class="form-group">
+                        <label for="referenceImage">Upload a Reference Image (optional)</label>
+                        <input type="file" id="referenceImage"
+                               name="Cake Reference Image"
+                               accept="image/*">
+                        <small>
+                            Upload an inspiration picture of the cake you want.
+                        </small>
+                    </div>
+
+                    <div class="cake-live-price">
+                        <h4>Your Cake Price</h4>
+                        <div id="cakePriceBreakdown">
+                            Select a flavor, size, and number of tiers to calculate the price.
+                        </div>
+                        <div class="cake-live-total">
+                            <span>Calculated Cake Price:</span>
+                            <strong id="cakeCalculatedPrice">₱0.00</strong>
+                        </div>
+                    </div>
+
+                    <button type="button" class="button add-cake-button"
+                            id="addCakeToCart">
+                        Add Cake to Cart
+                    </button>
+
+                    <p id="cakeCartMessage" class="cake-cart-message"
+                       aria-live="polite"></p>
+
                 </div>
 
-                <div class="form-group">
-                    <label for="cakeDescription">Describe Your Dream Cake *</label>
-                    <textarea id="cakeDescription"
-                              name="Cake Design Description"
-                              rows="6"
-                              placeholder="Describe everything you want for your cake. For example: I want a 2-tier chocolate cake with light pink frosting, fresh strawberries on top, small white flowers around the sides, and a gold birthday topper. Please write your preferred colors, theme, decorations, message, and other special requests."></textarea>
-                    <small>Tip: Include the occasion, theme, colors, decorations, cake message, and any details you want us to follow.</small>
-                </div>
 
-                <div class="form-group">
-                    <label for="referenceImage">Upload a Reference Image (optional)</label>
-                    <input type="file" id="referenceImage"
-                           name="Cake Reference Image"
-                           accept="image/*">
-                    <small>You can upload a photo or inspiration picture of the cake you want.</small>
-                </div>
+
 
                 <h3 class="form-subheading">Pickup / Delivery Preference</h3>
 

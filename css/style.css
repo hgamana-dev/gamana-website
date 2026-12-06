@@ -1409,3 +1409,148 @@ a {
         text-align: left;
     }
 }
+
+/* CAKE BUILDER */
+
+.cake-builder {
+    background-color: #F2F0E6;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.cake-builder[hidden] {
+    display: none !important;
+}
+
+.cake-builder-note {
+    color: #6B594B;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.cake-addons-title {
+    font-family: Georgia, serif;
+    color: #593923;
+    margin: 20px 0 12px;
+}
+
+.cake-addon-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.cake-addon {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #FFF4E5;
+    padding: 13px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.cake-addon input {
+    width: 17px;
+    height: 17px;
+    accent-color: #593923;
+}
+
+.cake-addon span {
+    flex: 1;
+}
+
+.cake-addon strong {
+    color: #593923;
+}
+
+.cake-live-price {
+    background-color: #E5E9D5;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.cake-live-price h4 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin: 0 0 15px;
+    color: #593923;
+}
+
+#cakePriceBreakdown p {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 13px;
+    border-bottom: 1px solid #D0D6BF;
+    padding-bottom: 8px;
+}
+
+.cake-live-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-top: 2px solid #AAB78A;
+    padding-top: 15px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.cake-live-total strong {
+    font-size: 23px;
+    color: #593923;
+}
+
+.add-cake-button {
+    margin-top: 18px;
+    width: 100%;
+}
+
+.cake-cart-message {
+    font-weight: bold;
+    font-size: 13px;
+}
+
+
+/* CAKE STUDIO PRICE GUIDE */
+
+.cake-price-section {
+    background-color: #E5E9D5;
+    padding: 60px 7%;
+}
+
+.cake-price-section .cake-chart-container {
+    margin-top: 25px;
+}
+
+
+/* MOBILE CAKE BUILDER */
+
+@media screen and (max-width: 700px) {
+
+    .cake-builder {
+        padding: 15px;
+    }
+
+    .cake-addon {
+        flex-wrap: wrap;
+    }
+
+    .cake-live-total {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cake-price-section {
+        padding: 40px 5%;
+    }
+
+    #cakePriceBreakdown p {
+        font-size: 12px;
+    }
+
+}
