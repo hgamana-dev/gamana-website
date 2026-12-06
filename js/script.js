@@ -1,4 +1,6 @@
+
 // FILTERING THE PRODUCT
+
 const filterButtons = document.querySelectorAll(".filter");
 const productCards = document.querySelectorAll(".product-card");
 
@@ -6,16 +8,19 @@ filterButtons.forEach(function(button) {
     button.addEventListener("click", function () {
         const selectedCategory = button.getAttribute("data-filter");
 
-        filterButtons.forEach(function (item) {
+        filterButtons.forEach(function(item) {
             item.classList.remove("active");
         });
 
         button.classList.add("active");
 
-        productCards.forEach(function (card) {
+        productCards.forEach(function(card) {
             const productCategory = card.getAttribute("data-category");
 
-            if (selectedCategory === "all" || selectedCategory === productCategory) {
+            if (
+                selectedCategory === "all" ||
+                selectedCategory === productCategory
+            ) {
                 card.style.display = "block";
             } else {
                 card.style.display = "none";
@@ -24,34 +29,75 @@ filterButtons.forEach(function(button) {
     });
 });
 
-// FOR ORDER FORM MESSAGE
 
-// const orderForm = document.getElementById("orderForm");
-//const forMessage = document.getElementById("forMessage");
+// PAYMENT METHOD AND QR CODE DISPLAY
 
-//orderForm.addEventListener("submit", function (event) {
- //   event.preventDefault();
+const payment = document.getElementById("payment");
 
-  //  const customerName = document.getElementById("customerName").value;
-   // const cakeDescription = document.getElementById("cakeDescription").value;
-   // const orderType = document.getElementById("orderType").value;
+const gcashDetails = document.getElementById("gcashDetails");
+const mayaDetails = document.getElementById("mayaDetails");
 
-   // if (
-   //     orderType.toLowerCase().includes("custom cake") &&
-  //      cakeDescription.trim() === ""
-   // ) {
-   //     formMessage.textContent = "Please describe the cake design you want.";
-  //      return;
-  //  }
+const receiptGroup = document.getElementById("receiptGroup");
+const paymentReceipt = document.getElementById("paymentReceipt");
 
- //   formMessage.textContent =
-   //     "Thank you, " +
- //       customerName +
-   //     "! Your order request has been prepared. Please contact Majo Panya for more information.";
-  //  orderForm.reset();
-//});
+const directPaymentMessage =
+    document.getElementById("directPaymentMessage");
 
 
+if (payment) {
+
+    function updatePaymentDisplay() {
+
+        const selectedPayment = payment.value;
+
+        // HIDE ALL PAYMENT DETAILS FIRST
+
+        gcashDetails.hidden = true;
+        mayaDetails.hidden = true;
+        receiptGroup.hidden = true;
+        directPaymentMessage.hidden = true;
+
+        // RECEIPT IS NOT REQUIRED BY DEFAULT
+
+        paymentReceipt.required = false;
+
+        // SHOW GCASH DETAILS
+
+        if (selectedPayment === "GCash") {
+
+            gcashDetails.hidden = false;
+            receiptGroup.hidden = false;
+
+            paymentReceipt.required = true;
+        }
+
+        // SHOW MAYA DETAILS
+
+        else if (selectedPayment === "Maya") {
+
+            mayaDetails.hidden = false;
+            receiptGroup.hidden = false;
+
+            paymentReceipt.required = true;
+        }
+
+        // SHOW DIRECT PAYMENT MESSAGE
+
+        else if (selectedPayment === "Direct Payment at Bakery") {
+
+            directPaymentMessage.hidden = false;
+
+            // Remove any previously selected online receipt
+            paymentReceipt.value = "";
+        }
+    }
+
+    payment.addEventListener("change", updatePaymentDisplay);
+
+    // SET THE CORRECT DISPLAY WHEN THE PAGE LOADS
+
+    updatePaymentDisplay();
+}
 
 
 // FOR ORDER FORM MESSAGE
@@ -60,9 +106,10 @@ const orderForm = document.getElementById("orderForm");
 
 const formMessage = document.getElementById("formMessage");
 
+
 if (orderForm) {
 
-    orderForm.addEventListener("submit", function (event) {
+    orderForm.addEventListener("submit", function(event) {
 
         const customerName =
             document.getElementById("customerName").value;
@@ -76,6 +123,7 @@ if (orderForm) {
         const submitBtn =
             document.getElementById("submitBtn");
 
+
         // CHECK CUSTOM CAKE DESCRIPTION
 
         if (
@@ -85,33 +133,90 @@ if (orderForm) {
 
             event.preventDefault();
 
-            if (formMessage) {
-                formMessage.textContent =
-                    "Please describe the cake design you want.";
+            formMessage.textContent =
+                "Please describe the cake design you want.";
 
-                formMessage.style.color = "red";
-            }
+            formMessage.style.color = "red";
 
             return;
         }
 
-        // SHOW MESSAGE
 
-        if (formMessage) {
-            formMessage.textContent =
-                "Thank you, " + customerName +
-                "! Your order is being submitted. Please wait.";
+        // CHECK PAYMENT RECEIPT
 
-            formMessage.style.color = "#593923";
+        const selectedPayment =
+            document.getElementById("payment").value;
+
+        if (
+            selectedPayment === "GCash" ||
+            selectedPayment === "Maya"
+        ) {
+
+            if (!paymentReceipt.files.length) {
+
+                event.preventDefault();
+
+                formMessage.textContent =
+                    "Please upload your payment receipt before submitting.";
+
+                formMessage.style.color = "red";
+
+                paymentReceipt.focus();
+
+                return;
+            }
         }
+
+
+        // CHECK TOTAL FILE SIZE
+        // FORMSUBMIT LIMIT: 10 MB TOTAL
+
+        const referenceImage =
+            document.getElementById("referenceImage");
+
+        let totalFileSize = 0;
+
+        if (referenceImage.files.length > 0) {
+            totalFileSize += referenceImage.files[0].size;
+        }
+
+        if (paymentReceipt.files.length > 0) {
+            totalFileSize += paymentReceipt.files[0].size;
+        }
+
+        const maximumFileSize = 10 * 1024 * 1024;
+
+        if (totalFileSize > maximumFileSize) {
+
+            event.preventDefault();
+
+            formMessage.textContent =
+                "Your uploaded files exceed the 10 MB total limit. Please choose smaller files.";
+
+            formMessage.style.color = "red";
+
+            return;
+        }
+
+
+        // SHOW SUBMISSION MESSAGE
+
+        formMessage.textContent =
+            "Thank you, " + customerName +
+            "! Your order is being submitted. Please wait.";
+
+        formMessage.style.color = "#593923";
+
 
         // CHANGE BUTTON TEXT
 
         if (submitBtn) {
+
             submitBtn.textContent = "Sending Order...";
             submitBtn.disabled = true;
+
         }
-        
+
         // FORMSUBMIT WILL PROCESS THE FORM
 
     });

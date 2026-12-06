@@ -1127,3 +1127,97 @@ a {
     }
 
 }
+
+
+/* PAYMENT METHOD SECTION */
+
+.payment-note {
+    background-color: #F2F0E6;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    border-left: 4px solid #AAB78A;
+    margin-bottom: 20px;
+}
+
+.payment-details {
+    background-color: #E5E9D5;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.payment-details h4,
+.direct-payment-message h4 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: #593923;
+    margin-top: 0;
+}
+
+.payment-details p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.payment-qr {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    max-height: 430px;
+    height: auto;
+    object-fit: contain;
+    background-color: white;
+    padding: 10px;
+    border-radius: 10px;
+    margin: 20px auto;
+}
+
+.qr-instruction {
+    color: #6B594B;
+    font-size: 12px !important;
+}
+
+#receiptGroup {
+    background-color: #F2F0E6;
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+#receiptGroup input {
+    background-color: white;
+}
+
+.direct-payment-message {
+    background-color: #E5E9D5;
+    border-left: 4px solid #AAB78A;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.direct-payment-message p {
+    font-size: 14px;
+}
+
+.payment-details[hidden],
+#receiptGroup[hidden],
+.direct-payment-message[hidden] {
+    display: none !important;
+}
+
+/* MOBILE PAYMENT DESIGN */
+
+@media screen and (max-width: 700px) {
+    .payment-details {
+        padding: 18px;
+    }
+
+    .payment-qr {
+        max-width: 280px;
+    }
+}
+
