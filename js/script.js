@@ -61,15 +61,6 @@ try {
 }
 
 
-
-let cart = [];
-
-try {
-    cart = JSON.parse(localStorage.getItem(cartStorageKey)) || [];
-} catch (error) {
-    cart = [];
-}
-
 function saveCart() {
     localStorage.setItem(cartStorageKey, JSON.stringify(cart));
 }
