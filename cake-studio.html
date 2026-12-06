@@ -1,77 +1,361 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Majo Panya - Cake Studio</title>
-        <link rel="stylesheet" href="css/style.css">
-    </head>
 
-    <body>
-        <header class="header">
-            <a href="index.html" class="brand">
-                <img src="images/Majo.png" alt="Majo Panya logo" class="logo">
-                <div>
-                    <h1>Majo Panya</h1>
-                    <span>FLY, BAKE, SMILE</span>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Majo Panya - Cake Studio</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <a href="index.html" class="brand">
+            <img src="images/Majo.png" alt="Majo Panya logo" class="logo">
+
+            <div>
+                <h1>Majo Panya</h1>
+                <span>FLY, BAKE, SMILE</span>
+            </div>
+        </a>
+
+        <nav class="navigation">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="cake-studio.html" class="active">Cake Studio</a>
+            <a href="checkout.html">Checkout</a>
+            <a href="about.html">About Us</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- CUSTOM CAKE INTRODUCTION -->
+        <section id="design" class="cake-section">
+
+            <div class="cake-picture">
+                <img src="images/custom cake.webp" alt="Custom decorated cake">
+            </div>
+
+            <div class="cake-content">
+
+                <p class="section-label">MADE JUST FOR YOU</p>
+
+                <h2>Custom Cake Studio</h2>
+
+                <p>
+                    Have a cake idea in mind? Describe the cake you want.
+                    You can tell us the design, colors, flavor, size,
+                    decorations, and any special details. You may also
+                    upload a reference photo.
+                </p>
+
+                <a href="checkout.html" class="button">
+                    Customize Your Cake →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- CAKE FLAVOR GUIDE -->
+        <section class="flavor-section">
+
+            <div class="section-heading">
+                <p class="section-label">CHOOSE YOUR FAVORITE</p>
+                <h2>Cake Flavor Guide</h2>
+                <p>
+                    Explore our suggested cake flavors and choose
+                    the one that matches your taste.
+                </p>
+            </div>
+
+
+            <div class="flavor-list">
+
+                <div class="flavor-card">
+                    <div class="flavor-color vanilla-color"></div>
+
+                    <div class="flavor-info">
+                        <h3>Vanilla</h3>
+                        <p>
+                            A classic, light, and sweet flavor
+                            perfect for any celebration.
+                        </p>
+                    </div>
                 </div>
+
+
+                <div class="flavor-card">
+                    <div class="flavor-color chocolate-color"></div>
+
+                    <div class="flavor-info">
+                        <h3>Chocolate</h3>
+                        <p>
+                            A rich and delicious chocolate flavor
+                            for chocolate lovers.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="flavor-card">
+                    <div class="flavor-color redvelvet-color"></div>
+
+                    <div class="flavor-info">
+                        <h3>Red Velvet</h3>
+                        <p>
+                            A soft cake with a mild cocoa flavor
+                            and a smooth, creamy taste.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="flavor-card">
+                    <div class="flavor-color strawberry-color"></div>
+
+                    <div class="flavor-info">
+                        <h3>Strawberry</h3>
+                        <p>
+                            A sweet and fruity flavor for
+                            customers who enjoy a refreshing taste.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="flavor-card">
+                    <div class="flavor-color mocha-color"></div>
+
+                    <div class="flavor-info">
+                        <h3>Mocha</h3>
+                        <p>
+                            A delicious combination of coffee
+                            and chocolate flavors.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="flavor-card">
+                    <div class="flavor-color ube-color"></div>
+
+                    <div class="flavor-info">
+                        <h3>Ube</h3>
+                        <p>
+                            A Filipino favorite with a sweet,
+                            distinct purple yam flavor.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="flavor-note">
+                Flavor availability may vary. Please contact us
+                to confirm available flavors before ordering.
+            </p>
+
+        </section>
+
+
+        <!-- CAKE SIZING GUIDE -->
+        <section class="cake-sizing-section">
+
+            <div class="section-heading">
+                <p class="section-label">FIND THE RIGHT SIZE</p>
+                <h2>Cake Sizing Guide</h2>
+
+                <p>
+                    Not sure which cake size to choose?
+                    Use this guide to estimate the number of servings
+                    for your celebration.
+                </p>
+            </div>
+
+
+            <!-- VISUAL SIZE COMPARISON -->
+            <div class="cake-size-list">
+
+                <div class="cake-size-card">
+
+                    <div class="cake-size-visual">
+                        <div class="cake-circle size-six"></div>
+                    </div>
+
+                    <h3>6-Inch Cake</h3>
+                    <p>Small celebrations</p>
+                    <strong>8–12 servings</strong>
+
+                </div>
+
+
+                <div class="cake-size-card">
+
+                    <div class="cake-size-visual">
+                        <div class="cake-circle size-eight"></div>
+                    </div>
+
+                    <h3>8-Inch Cake</h3>
+                    <p>Small gatherings</p>
+                    <strong>15–20 servings</strong>
+
+                </div>
+
+
+                <div class="cake-size-card">
+
+                    <div class="cake-size-visual">
+                        <div class="cake-circle size-ten"></div>
+                    </div>
+
+                    <h3>10-Inch Cake</h3>
+                    <p>Medium celebrations</p>
+                    <strong>25–30 servings</strong>
+
+                </div>
+
+
+                <div class="cake-size-card">
+
+                    <div class="cake-size-visual">
+                        <div class="cake-circle size-twelve"></div>
+                    </div>
+
+                    <h3>12-Inch Cake</h3>
+                    <p>Large gatherings</p>
+                    <strong>35–45 servings</strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- SIZING CHART -->
+            <div class="cake-chart-container">
+
+                <h3>Complete Cake Size Chart</h3>
+
+                <div class="cake-chart-scroll">
+
+                    <table class="cake-chart">
+
+                        <thead>
+                            <tr>
+                                <th>Cake Size</th>
+                                <th>Approximate Servings</th>
+                                <th>Suggested Occasion</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>6 inches</td>
+                                <td>8–12 people</td>
+                                <td>Small celebrations</td>
+                            </tr>
+
+                            <tr>
+                                <td>8 inches</td>
+                                <td>15–20 people</td>
+                                <td>Birthdays and family gatherings</td>
+                            </tr>
+
+                            <tr>
+                                <td>10 inches</td>
+                                <td>25–30 people</td>
+                                <td>Medium-sized parties</td>
+                            </tr>
+
+                            <tr>
+                                <td>12 inches</td>
+                                <td>35–45 people</td>
+                                <td>Large celebrations and events</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="cake-chart-note">
+                    Note: Serving estimates are approximate and may
+                    change depending on cake height, slice size,
+                    and serving style. Please confirm the final
+                    serving estimate with our bakery.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOM CAKE ORDER CALL TO ACTION -->
+        <section class="cake-order-callout">
+
+            <p class="section-label">LET'S MAKE IT SPECIAL</p>
+
+            <h2>Ready to Create Your Dream Cake?</h2>
+
+            <p>
+                Choose your preferred flavor and size, then tell us
+                about your desired cake design and special details.
+            </p>
+
+            <a href="checkout.html" class="button">
+                Start Your Cake Order →
             </a>
 
-            <nav class="navigation">
-                <a href="index.html" >Home</a>
-                <a href="menu.html" >Menu</a>
-                <a href="cake-studio.html" class="active">Cake Studio</a>
-                <a href="checkout.html" >Checkout</a>
-                <a href="about.html" >About Us</a>
-            </nav>
-        </header>
-        <main>
-            <section id="design" class="cake-section">
-                <div class="cake-picture">
-                    <img src="images/custom cake.webp" alt="Custom decorated cake">
-                </div>
+        </section>
 
-                <div class="cake-content">
-                    <p class="section-label">MADE JUST FOR YOU</p>
-                    <h2>Custom Cake Studio</h2>
-                    <p>Have a cake idea in mind? Describe the cake you want. You can tell us the design, colors, flavor, size, decorations, and any special details. You may also upload a reference photo.</p>
-                    <a href="checkout.html" class="button">Customize Your Cake →</a>
-                </div>
+    </main>
 
-            </section>
-        </main>
-    
-        <!-- Footer -->
-        <footer class="footer">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <h2>Majo Panya</h2>
-                    <p>Fly, Bake and Smile</p>
-                </div>
 
-                <div>
-                    <h3>Visit Us</h3>
-                    <p>North Poblacion, Maramag, Bukidnon</p>
-                </div>
+    <!-- FOOTER -->
+    <footer class="footer">
 
-                <div>
-                    <h3>Contact Us</h3>
-                    <p><a href="tel:09638634562">09638634562</a></p>
-                    <p><a href="mailto:majopanya@gmail.com">majopanya@gmail.com</a></p>
-                </div>
+        <div class="footer-content">
 
-                <div>
-                    <h3>Follow Us</h3>
-                    <p>Facebook | Instagram</p>
-                </div> 
+            <div class="footer-brand">
+                <h2>Majo Panya</h2>
+                <p>Fly, Bake and Smile</p>
             </div>
 
-            <div class="copyright">
-                <p>© 2026 Majo Panya. All Rights Reserved.</p>
-                <p>Developer: Heart Nicole Gamana</p>
+            <div>
+                <h3>Visit Us</h3>
+                <p>North Poblacion, Maramag, Bukidnon</p>
             </div>
-        </footer>
-        
-        <script src="js/script.js"></script>
-    </body>
+
+            <div>
+                <h3>Contact Us</h3>
+                <p><a href="tel:09638634562">09638634562</a></p>
+                <p><a href="mailto:majopanya@gmail.com">majopanya@gmail.com</a></p>
+            </div>
+
+            <div>
+                <h3>Follow Us</h3>
+                <p>Facebook | Instagram</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <p>© 2026 Majo Panya. All Rights Reserved.</p>
+            <p>Developer: Heart Nicole Gamana</p>
+        </div>
+
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
 </html>

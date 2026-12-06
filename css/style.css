@@ -745,3 +745,384 @@ a {
         width: 100%;
     }
 }
+
+
+/* ABOUT US - ORIGIN STORY */
+
+.story-section {
+    background-color: #E5E9D5;
+    padding: 60px 8%;
+}
+
+.story-content {
+    max-width: 850px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+.story-content h2,
+.community-content h2 {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    margin: 8px 0 18px;
+}
+
+
+/* ABOUT US - QUALITY COMMITMENT */
+
+.quality-section {
+    background-color: #FFF4E5;
+    padding: 60px 7%;
+}
+
+.quality-list {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.quality-card {
+    width: 30%;
+    min-width: 220px;
+    max-width: 350px;
+    background-color: #E5E9D5;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+}
+
+.quality-icon {
+    font-size: 35px;
+    color: #78864F;
+}
+
+.quality-card h3 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+}
+
+.quality-card p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* ABOUT US - COMMUNITY */
+
+.community-section {
+    background-color: #E5E9D5;
+    padding: 60px 8%;
+}
+
+.community-content {
+    max-width: 850px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+.community-location {
+    background-color: #FFF4E5;
+    border-left: 4px solid #AAB78A;
+    padding: 15px 20px;
+    margin-top: 25px;
+}
+
+.community-location p {
+    margin-bottom: 0;
+}
+
+
+/* ABOUT US - CUSTOMER FEEDBACK */
+
+.community-feedback {
+    max-width: 650px;
+    margin: 35px auto 0;
+    text-align: center;
+    line-height: 1.7;
+}
+
+.community-feedback h3 {
+    font-family: Georgia, serif;
+    color: #AAB78A;
+    font-size: 24px;
+}
+
+
+/* CAKE STUDIO - FLAVOR GUIDE */
+
+.flavor-section {
+    background-color: #E5E9D5;
+    padding: 60px 7%;
+}
+
+.flavor-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.flavor-card {
+    width: 30%;
+    min-width: 220px;
+    max-width: 350px;
+    background-color: #FFF4E5;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.flavor-color {
+    height: 12px;
+}
+
+.vanilla-color {
+    background-color: #E8D7A8;
+}
+
+.chocolate-color {
+    background-color: #593923;
+}
+
+.redvelvet-color {
+    background-color: #A94442;
+}
+
+.strawberry-color {
+    background-color: #E9A0AA;
+}
+
+.mocha-color {
+    background-color: #987052;
+}
+
+.ube-color {
+    background-color: #9876B5;
+}
+
+.flavor-info {
+    padding: 18px;
+}
+
+.flavor-info h3 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin: 0 0 8px;
+}
+
+.flavor-info p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.flavor-note {
+    text-align: center;
+    color: #6B594B;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+
+/* CAKE STUDIO - SIZING GUIDE */
+
+.cake-sizing-section {
+    background-color: #FFF4E5;
+    padding: 60px 7%;
+}
+
+.cake-size-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.cake-size-card {
+    width: 22%;
+    min-width: 180px;
+    background-color: #E5E9D5;
+    border-radius: 12px;
+    padding: 20px 12px;
+    text-align: center;
+}
+
+.cake-size-visual {
+    height: 135px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cake-circle {
+    aspect-ratio: 1 / 1;
+    background-color: #AAB78A;
+    border: 5px solid #78864F;
+    border-radius: 50%;
+    max-width: 115px;
+    width: 100%;
+}
+
+.size-six {
+    width: 65px;
+}
+
+.size-eight {
+    width: 82px;
+}
+
+.size-ten {
+    width: 100px;
+}
+
+.size-twelve {
+    width: 115px;
+}
+
+.cake-size-card h3 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.cake-size-card p {
+    font-size: 13px;
+    color: #6B594B;
+}
+
+.cake-size-card strong {
+    display: block;
+    color: #593923;
+    font-size: 14px;
+}
+
+
+/* CAKE STUDIO - SIZING TABLE */
+
+.cake-chart-container {
+    max-width: 900px;
+    margin: 45px auto 0;
+    background-color: #E5E9D5;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.cake-chart-container h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    text-align: center;
+    margin-top: 0;
+}
+
+.cake-chart-scroll {
+    overflow-x: auto;
+}
+
+.cake-chart {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FFF4E5;
+}
+
+.cake-chart th,
+.cake-chart td {
+    padding: 15px;
+    text-align: center;
+    border: 1px solid #C9C4B8;
+    font-size: 13px;
+}
+
+.cake-chart th {
+    background-color: #593923;
+    color: #FFF4E5;
+}
+
+.cake-chart tbody tr:nth-child(even) {
+    background-color: #F2F0E6;
+}
+
+.cake-chart-note {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #6B594B;
+    margin-bottom: 0;
+}
+
+
+/* CAKE STUDIO - ORDER CALLOUT */
+
+.cake-order-callout {
+    background-color: #2B190F;
+    color: #FFF4E5;
+    text-align: center;
+    padding: 60px 8%;
+}
+
+.cake-order-callout h2 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.cake-order-callout p {
+    max-width: 650px;
+    margin: 15px auto 25px;
+    line-height: 1.7;
+}
+
+.cake-order-callout .section-label {
+    color: #AAB78A;
+}
+
+
+/* RESPONSIVE DESIGN FOR ABOUT US AND CAKE STUDIO */
+
+@media screen and (max-width: 700px) {
+
+    .story-section,
+    .community-section,
+    .quality-section,
+    .flavor-section,
+    .cake-sizing-section {
+        padding: 40px 5%;
+    }
+
+    .quality-list,
+    .flavor-list,
+    .cake-size-list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .quality-card,
+    .flavor-card {
+        width: 100%;
+        max-width: 450px;
+    }
+
+    .cake-size-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .cake-chart-container {
+        padding: 15px;
+    }
+
+    .cake-chart th,
+    .cake-chart td {
+        padding: 10px;
+        font-size: 12px;
+        min-width: 115px;
+    }
+
+    .cake-order-callout {
+        padding: 40px 5%;
+    }
+
+    .cake-order-callout h2 {
+        font-size: 28px;
+    }
+
+}
