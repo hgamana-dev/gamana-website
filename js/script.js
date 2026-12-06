@@ -99,6 +99,62 @@ if (payment) {
     updatePaymentDisplay();
 }
 
+// PICKUP AND DELIVERY DISPLAY
+
+const deliveryMethod = document.getElementById("deliveryMethod");
+
+const deliveryDetails = document.getElementById("deliveryDetails");
+
+const purok = document.getElementById("purok");
+const barangay = document.getElementById("barangay");
+const municipality = document.getElementById("municipality");
+
+
+if (deliveryMethod) {
+
+    function updateDeliveryDisplay() {
+
+        const selectedMethod = deliveryMethod.value;
+
+        // HIDE DELIVERY DETAILS FIRST
+
+        deliveryDetails.hidden = true;
+
+        // ADDRESS FIELDS ARE NOT REQUIRED BY DEFAULT
+
+        purok.required = false;
+        barangay.required = false;
+        municipality.required = false;
+
+        // SHOW DELIVERY ADDRESS FIELDS
+
+        if (selectedMethod === "Delivery") {
+
+            deliveryDetails.hidden = false;
+
+            purok.required = true;
+            barangay.required = true;
+            municipality.required = true;
+
+        }
+
+        // CLEAR ADDRESS FIELDS WHEN PICKUP IS SELECTED
+
+        else if (selectedMethod === "Pick Up at Store") {
+
+            purok.value = "";
+            barangay.value = "";
+            municipality.value = "";
+
+        }
+    }
+
+    deliveryMethod.addEventListener("change", updateDeliveryDisplay);
+
+    // SET THE CORRECT DISPLAY WHEN THE PAGE LOADS
+
+    updateDeliveryDisplay();
+}
 
 // FOR ORDER FORM MESSAGE
 

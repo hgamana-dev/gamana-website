@@ -1221,3 +1221,30 @@ a {
     }
 }
 
+/* PICKUP AND DELIVERY DETAILS */
+
+.delivery-details {
+    background-color: #E5E9D5;
+    padding: 22px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 4px solid #AAB78A;
+}
+
+.delivery-details h4 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: #593923;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.delivery-details[hidden] {
+    display: none !important;
+}
+
+@media screen and (max-width: 700px) {
+    .delivery-details {
+        padding: 18px;
+    }
+}
