@@ -1,6 +1,14 @@
+/*
+   ORGANIZED CSS
+   1. Genera styles  2. header/navigation  3. Home  4. Menu
+   5. Cake Studio  6. Checkout  7. About Us  8. Footer
+   9. Responsive design (all of the media queries at the end
+   so it's all arrange)
+*/
 
 /*
     MAJO PANYA COLOR PALETTE
+    (I searched my pallette)
     Dark Brown: #2B190F
     Brown:      #593923
     Sage Green: #AAB78A
@@ -165,64 +173,128 @@ a {
     border-radius: 12px;
 }
 
-/* ABOUT */
+/* SEASONAL HOLIDAY PROMO BANNER */
 
-.about-section {
-    padding: 65px 8%;
+.holiday-banner {
+    background-color: #AAB78A;
+    color: #2B190F;
+    padding: 12px 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+    flex-wrap: wrap;
+}
+
+.holiday-banner p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.holiday-banner a {
+    color: #2B190F;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+
+/* HIGHLIGHTED DAILY BAKES */
+
+.daily-bakes-section {
+    padding: 60px 7%;
     background-color: #FFF4E5;
 }
 
-.about-text {
-    max-width: 850px;
-    margin: auto;
-    line-height: 1.7;
-}
-
-.about-text h2 {
-    font-family: Georgia, serif;
-    font-size: 36px;
-    margin: 5px 0;
-}
-
-/* FEATURES */
-
-.features-section {
-    padding: 55px 7%;
-    background-color: #E5E9D5;
-    text-align: center;
-}
-
-.features-section h2 {
-    font-family: Georgia, serif;
-    font-size: 32px;
-}
-
-.feature-list {
+.daily-bakes-list {
     display: flex;
     justify-content: center;
     gap: 25px;
+    flex-wrap: wrap;
+    align-items: stretch;
 }
 
-.feature-card {
-    width: 40%;
-    max-width: 400px;
-    background-color: #FFF4E5;
-    border-radius: 10px;
+.daily-bake-card {
+    width: 30%;
+    min-width: 220px;
+    max-width: 350px;
+    background-color: #E5E9D5;
+    border-radius: 12px;
     overflow: hidden;
+    transition: transform 0.3s;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 260px;
 }
 
-.feature-card img {
+.daily-bake-card:hover {
+    transform: translateY(-5px);
+}
+
+.daily-bake-card img {
     width: 100%;
-    height: 220px;
+    height: 210px;
     object-fit: cover;
+    display: block;
+    flex: 0 0 210px;
+    object-position: center;
 }
 
-.feature-card h3 {
+.daily-bake-info {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.daily-bake-info h3 {
     font-family: Georgia, serif;
+    font-size: 22px;
+    margin: 0 0 10px;
 }
 
-.feature-card p {
-    padding: 0 15px 15px;
+.daily-bake-info p {
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 65px;
+    flex: 1;
+}
+
+.text-link {
+    display: inline-block;
+    color: #593923;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+
+/* PRODUCT GALLERY BUTTON */
+
+.gallery-button,
+.reviews-button {
+    text-align: center;
+    margin-top: 30px;
+}
+
+
+/* CUSTOMER REVIEWS PREVIEW */
+
+.review-card h3 {
+    font-family: Georgia, serif;
+    color: #AAB78A;
+    margin-bottom: 5px;
+}
+
+.review-note {
+    display: block;
+    font-size: 11px;
+    color: #D7C9B7;
+    font-style: italic;
 }
 
 /* MENU */
@@ -265,6 +337,7 @@ a {
     flex-wrap: wrap;
     justify-content: center;
     gap: 20px;
+    align-items: stretch;
 }
 
 .product-card {
@@ -274,16 +347,26 @@ a {
     min-width: 210px;
     border-radius: 12px;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 220px;
 }
 
 .product-card img {
     width: 100%;
     height: 170px;
     object-fit: cover;
+    display: block;
+    flex: 0 0 190px;
+    object-position: center;
 }
 
 .product-info {
     padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
 }
 
 .product-info h3 {
@@ -296,11 +379,13 @@ a {
     font-size: 13px;
     line-height: 1.5;
     min-height: 58px;
+    flex: 1;
 }
 
 .product-info strong {
     display: block;
-    margin-top: 12px;
+    margin-top: auto;
+    padding-top: 12px;
 }
 
 .price-note {
@@ -308,6 +393,50 @@ a {
     font-size: 12px;
     margin-top: 25px;
     color: #D7C9B7;
+}
+
+/* MENU - ADD TO CART */
+
+.cart-link {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.cart-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.cart-quantity {
+    width: 65px;
+    padding: 9px;
+    border: 1px solid #C9C4B8;
+    border-radius: 6px;
+}
+
+.cart-unit {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #C9C4B8;
+    border-radius: 6px;
+    background-color: white;
+}
+
+.add-cart-button {
+    flex: 1;
+    background-color: #593923;
+    color: #FFF4E5;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add-cart-button:hover {
+    background-color: #78864F;
 }
 
 /* CUSTOM CAKE */
@@ -341,514 +470,6 @@ a {
     font-family: Georgia, serif;
     font-size: 35px;
 }
-
-/* ORDER FORM */
-
-.order-section {
-    background-color: #E5E9D5;
-    padding: 55px 8%;
-}
-
-.order-form {
-    background-color: #FFFDF8;
-    max-width: 850px;
-    margin: auto;
-    padding: 30px;
-    border-radius: 12px;
-}
-
-.order-form h3 {
-    font-family: Georgia, serif;
-    color: #593923;
-    border-bottom: 1px solid #D9DCCB;
-    padding-bottom: 10px;
-}
-
-.form-subheading {
-    margin-top: 30px;
-}
-
-.form-row {
-    display: flex;
-    gap: 20px;
-}
-
-.form-group {
-    width: 100%;
-    margin-bottom: 18px;
-}
-
-.form-group label {
-    display: block;
-    font-weight: bold;
-    font-size: 13px;
-    margin-bottom: 7px;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #C9C4B8;
-    border-radius: 6px;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    background-color: white;
-}
-
-.form-group textarea {
-    resize: vertical;
-}
-
-.form-group small {
-    display: block;
-    margin-top: 6px;
-    color: #766B5D;
-}
-
-.payment-note {
-    background-color: #F2F0E6;
-    padding: 12px;
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-.submit-button {
-    margin-top: 10px;
-}
-
-.submit-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.form-message {
-    font-weight: bold;
-    color: #536B3D;
-}
-
-/* REVIEWS */
-
-.reviews-section {
-    background-color: #2B190F;
-    color: #FFF4E5;
-    padding: 55px 7%;
-}
-
-.reviews-section .section-heading p {
-    color: #E5D7C5;
-}
-
-.review-list {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-}
-
-.review-card {
-    width: 50%;
-    max-width: 450px;
-    padding: 22px;
-    border: 1px solid #AAB78A;
-    border-radius: 10px;
-    line-height: 1.6;
-}
-
-.stars {
-    color: #E7B64D;
-    font-size: 22px;
-}
-
-/* FOOTER */
-
-.footer {
-    background-color: #2B190F;
-    color: #FFF4E5;
-    padding: 35px 7% 15px;
-    border-top: 2px solid #AAB78A;
-}
-
-.footer-content {
-    display: flex;
-    justify-content: space-between;
-    gap: 25px;
-    padding-bottom: 25px;
-}
-
-.footer-content h3 {
-    color: #AAB78A;
-    font-family: Georgia, serif;
-}
-
-.footer-content p {
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.footer-content a {
-    color: #FFF4E5;
-}
-
-.footer-content a:hover {
-    color: #AAB78A;
-}
-
-.footer-brand h2 {
-    font-family: Georgia, serif;
-    font-size: 30px;
-}
-
-.copyright {
-    border-top: 1px solid #806B58;
-    padding-top: 15px;
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-}
-
-/* PHONE SCREEN */
-
-@media screen and (max-width: 700px) {
-
-    .header {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .navigation {
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .hero,
-    .cake-section {
-        flex-direction: column;
-    }
-
-    .hero-c,
-    .hero-picture,
-    .cake-picture,
-    .cake-content {
-        width: 100%;
-    }
-
-    .hero-c h2 {
-        font-size: 42px;
-    }
-
-    .hero-picture img,
-    .cake-picture img {
-        height: 240px;
-    }
-
-    .form-row {
-        flex-direction: column;
-        gap: 0;
-    }
-
-    .review-list,
-    .footer-content {
-        flex-direction: column;
-    }
-
-    .review-card {
-        width: 100%;
-    }
-
-    .feature-list {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .feature-card {
-        width: 100%;
-    }
-
-    .copyright {
-        flex-direction: column;
-        gap: 5px;
-    }
-
-    .product-card {
-        width: 100%;
-    }
-
-    .order-section {
-        padding: 35px 5%;
-    }
-
-    .order-form {
-        padding: 20px;
-    }
-
-    .section-heading h2 {
-        font-size: 28px;
-    }
-}
-
-
-/* SEASONAL HOLIDAY PROMO BANNER */
-
-.holiday-banner {
-    background-color: #AAB78A;
-    color: #2B190F;
-    padding: 12px 5%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    text-align: center;
-    flex-wrap: wrap;
-}
-
-.holiday-banner p {
-    margin: 0;
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-.holiday-banner a {
-    color: #2B190F;
-    font-size: 13px;
-    font-weight: bold;
-    text-decoration: underline;
-}
-
-
-/* HIGHLIGHTED DAILY BAKES */
-
-.daily-bakes-section {
-    padding: 60px 7%;
-    background-color: #FFF4E5;
-}
-
-.daily-bakes-list {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    flex-wrap: wrap;
-}
-
-.daily-bake-card {
-    width: 30%;
-    min-width: 220px;
-    max-width: 350px;
-    background-color: #E5E9D5;
-    border-radius: 12px;
-    overflow: hidden;
-    transition: transform 0.3s;
-}
-
-.daily-bake-card:hover {
-    transform: translateY(-5px);
-}
-
-.daily-bake-card img {
-    width: 100%;
-    height: 210px;
-    object-fit: cover;
-}
-
-.daily-bake-info {
-    padding: 18px;
-}
-
-.daily-bake-info h3 {
-    font-family: Georgia, serif;
-    font-size: 22px;
-    margin: 0 0 10px;
-}
-
-.daily-bake-info p {
-    font-size: 14px;
-    line-height: 1.6;
-    min-height: 65px;
-}
-
-.text-link {
-    display: inline-block;
-    color: #593923;
-    font-weight: bold;
-    text-decoration: underline;
-    margin-top: 5px;
-}
-
-
-/* PRODUCT GALLERY BUTTON */
-
-.gallery-button,
-.reviews-button {
-    text-align: center;
-    margin-top: 30px;
-}
-
-
-/* CUSTOMER REVIEWS PREVIEW */
-
-.review-card h3 {
-    font-family: Georgia, serif;
-    color: #AAB78A;
-    margin-bottom: 5px;
-}
-
-.review-note {
-    display: block;
-    font-size: 11px;
-    color: #D7C9B7;
-    font-style: italic;
-}
-
-
-/* RESPONSIVE DESIGN FOR NEW HOMEPAGE SECTIONS */
-
-@media screen and (max-width: 700px) {
-
-    .holiday-banner {
-        flex-direction: column;
-        gap: 7px;
-        padding: 12px 5%;
-    }
-
-    .daily-bakes-section {
-        padding: 40px 5%;
-    }
-
-    .daily-bakes-list {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .daily-bake-card {
-        width: 100%;
-        max-width: 450px;
-    }
-
-    .daily-bake-info p {
-        min-height: auto;
-    }
-
-    .filter-buttons {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .filter {
-        margin: 4px;
-        padding: 9px 14px;
-        font-size: 12px;
-    }
-
-    .product-card {
-        width: 100%;
-    }
-}
-
-
-
-/* ABOUT US - ORIGIN STORY */
-
-.story-section {
-    background-color: #E5E9D5;
-    padding: 60px 8%;
-}
-
-.story-content {
-    max-width: 850px;
-    margin: auto;
-    line-height: 1.8;
-}
-
-.story-content h2,
-.community-content h2 {
-    font-family: Georgia, serif;
-    font-size: 35px;
-    margin: 8px 0 18px;
-}
-
-
-/* ABOUT US - QUALITY COMMITMENT */
-
-.quality-section {
-    background-color: #FFF4E5;
-    padding: 60px 7%;
-}
-
-.quality-list {
-    display: flex;
-    justify-content: center;
-    gap: 22px;
-    flex-wrap: wrap;
-}
-
-.quality-card {
-    width: 30%;
-    min-width: 220px;
-    max-width: 350px;
-    background-color: #E5E9D5;
-    border-radius: 12px;
-    padding: 25px;
-    text-align: center;
-}
-
-.quality-icon {
-    font-size: 35px;
-    color: #78864F;
-}
-
-.quality-card h3 {
-    font-family: Georgia, serif;
-    font-size: 21px;
-}
-
-.quality-card p {
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-
-/* ABOUT US - COMMUNITY */
-
-.community-section {
-    background-color: #E5E9D5;
-    padding: 60px 8%;
-}
-
-.community-content {
-    max-width: 850px;
-    margin: auto;
-    line-height: 1.8;
-}
-
-.community-location {
-    background-color: #FFF4E5;
-    border-left: 4px solid #AAB78A;
-    padding: 15px 20px;
-    margin-top: 25px;
-}
-
-.community-location p {
-    margin-bottom: 0;
-}
-
-
-/* ABOUT US - CUSTOMER FEEDBACK */
-
-.community-feedback {
-    max-width: 650px;
-    margin: 35px auto 0;
-    text-align: center;
-    line-height: 1.7;
-}
-
-.community-feedback h3 {
-    font-family: Georgia, serif;
-    color: #AAB78A;
-    font-size: 24px;
-}
-
 
 /* CAKE STUDIO - FLAVOR GUIDE */
 
@@ -1077,339 +698,6 @@ a {
 }
 
 
-/* RESPONSIVE DESIGN FOR ABOUT US AND CAKE STUDIO */
-
-@media screen and (max-width: 700px) {
-
-    .story-section,
-    .community-section,
-    .quality-section,
-    .flavor-section,
-    .cake-sizing-section {
-        padding: 40px 5%;
-    }
-
-    .quality-list,
-    .flavor-list,
-    .cake-size-list {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .quality-card,
-    .flavor-card {
-        width: 100%;
-        max-width: 450px;
-    }
-
-    .cake-size-card {
-        width: 100%;
-        max-width: 350px;
-    }
-
-    .cake-chart-container {
-        padding: 15px;
-    }
-
-    .cake-chart th,
-    .cake-chart td {
-        padding: 10px;
-        font-size: 12px;
-        min-width: 115px;
-    }
-
-    .cake-order-callout {
-        padding: 40px 5%;
-    }
-
-    .cake-order-callout h2 {
-        font-size: 28px;
-    }
-
-}
-
-
-/* PAYMENT METHOD SECTION */
-
-.payment-note {
-    background-color: #F2F0E6;
-    padding: 12px;
-    font-size: 13px;
-    line-height: 1.6;
-    border-left: 4px solid #AAB78A;
-    margin-bottom: 20px;
-}
-
-.payment-details {
-    background-color: #E5E9D5;
-    padding: 25px;
-    border-radius: 12px;
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.payment-details h4,
-.direct-payment-message h4 {
-    font-family: Georgia, serif;
-    font-size: 22px;
-    color: #593923;
-    margin-top: 0;
-}
-
-.payment-details p {
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.payment-qr {
-    display: block;
-    width: 100%;
-    max-width: 320px;
-    max-height: 430px;
-    height: auto;
-    object-fit: contain;
-    background-color: white;
-    padding: 10px;
-    border-radius: 10px;
-    margin: 20px auto;
-}
-
-.qr-instruction {
-    color: #6B594B;
-    font-size: 12px !important;
-}
-
-#receiptGroup {
-    background-color: #F2F0E6;
-    padding: 18px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-}
-
-#receiptGroup input {
-    background-color: white;
-}
-
-.direct-payment-message {
-    background-color: #E5E9D5;
-    border-left: 4px solid #AAB78A;
-    padding: 20px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    line-height: 1.6;
-}
-
-.direct-payment-message p {
-    font-size: 14px;
-}
-
-.payment-details[hidden],
-#receiptGroup[hidden],
-.direct-payment-message[hidden] {
-    display: none !important;
-}
-
-/* MOBILE PAYMENT DESIGN */
-
-@media screen and (max-width: 700px) {
-    .payment-details {
-        padding: 18px;
-    }
-
-    .payment-qr {
-        max-width: 280px;
-    }
-}
-
-/* PICKUP AND DELIVERY DETAILS */
-
-.delivery-details {
-    background-color: #E5E9D5;
-    padding: 22px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    border-left: 4px solid #AAB78A;
-}
-
-.delivery-details h4 {
-    font-family: Georgia, serif;
-    font-size: 22px;
-    color: #593923;
-    margin-top: 0;
-    margin-bottom: 20px;
-}
-
-.delivery-details[hidden] {
-    display: none !important;
-}
-
-@media screen and (max-width: 700px) {
-    .delivery-details {
-        padding: 18px;
-    }
-}
-
-
-/* MENU - ADD TO CART */
-
-.cart-link {
-    text-align: center;
-    margin-bottom: 25px;
-}
-
-.cart-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 15px;
-}
-
-.cart-quantity {
-    width: 65px;
-    padding: 9px;
-    border: 1px solid #C9C4B8;
-    border-radius: 6px;
-}
-
-.cart-unit {
-    width: 100%;
-    padding: 9px;
-    border: 1px solid #C9C4B8;
-    border-radius: 6px;
-    background-color: white;
-}
-
-.add-cart-button {
-    flex: 1;
-    background-color: #593923;
-    color: #FFF4E5;
-    border: none;
-    border-radius: 20px;
-    padding: 10px 14px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.add-cart-button:hover {
-    background-color: #78864F;
-}
-
-
-/* CHECKOUT - SHOPPING CART */
-
-.checkout-cart {
-    background-color: #E5E9D5;
-    padding: 22px;
-    border-radius: 12px;
-    margin-bottom: 30px;
-}
-
-.checkout-cart h3 {
-    margin-top: 0;
-}
-
-.checkout-cart a {
-    color: #593923;
-    font-weight: bold;
-    text-decoration: underline;
-}
-
-.checkout-cart-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    background-color: #FFF4E5;
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 12px;
-}
-
-.checkout-cart-details {
-    flex: 1;
-    min-width: 130px;
-}
-
-.checkout-cart-details p {
-    font-size: 12px;
-    margin-bottom: 0;
-}
-
-.cart-edit-controls {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.cart-edit-controls button {
-    background-color: #AAB78A;
-    color: #2B190F;
-    border: none;
-    border-radius: 5px;
-    padding: 7px 12px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.cart-edit-controls .remove-cart-item {
-    background-color: #593923;
-    color: #FFF4E5;
-}
-
-.cart-item-subtotal {
-    min-width: 80px;
-    text-align: right;
-}
-
-.checkout-cart-total {
-    display: flex;
-    justify-content: space-between;
-    border-top: 2px solid #AAB78A;
-    padding-top: 15px;
-    margin-top: 15px;
-    font-size: 18px;
-}
-
-.cart-reminder {
-    font-size: 12px;
-    color: #6B594B;
-    line-height: 1.5;
-    margin-bottom: 0;
-}
-
-
-/* MOBILE CART DESIGN */
-
-@media screen and (max-width: 700px) {
-
-    .cart-controls {
-        flex-direction: column;
-    }
-
-    .cart-quantity,
-    .cart-unit {
-        width: 100%;
-    }
-
-    .checkout-cart {
-        padding: 15px;
-    }
-
-    .checkout-cart-item {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .cart-edit-controls {
-        flex-wrap: wrap;
-    }
-
-    .cart-item-subtotal {
-        text-align: left;
-    }
-}
-
 /* CAKE BUILDER */
 
 .cake-builder {
@@ -1527,6 +815,738 @@ a {
     margin-top: 25px;
 }
 
+/* ORDER FORM */
+
+.order-section {
+    background-color: #E5E9D5;
+    padding: 55px 8%;
+}
+
+.order-form {
+    background-color: #FFFDF8;
+    max-width: 850px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.order-form h3 {
+    font-family: Georgia, serif;
+    color: #593923;
+    border-bottom: 1px solid #D9DCCB;
+    padding-bottom: 10px;
+}
+
+.form-subheading {
+    margin-top: 30px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-group {
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #C9C4B8;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: white;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 6px;
+    color: #766B5D;
+}
+
+.payment-note {
+    background-color: #F2F0E6;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.submit-button {
+    margin-top: 10px;
+}
+
+.submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.form-message {
+    font-weight: bold;
+    color: #536B3D;
+}
+
+/* PAYMENT METHOD SECTION */
+
+.payment-note {
+    background-color: #F2F0E6;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    border-left: 4px solid #AAB78A;
+    margin-bottom: 20px;
+}
+
+.payment-details {
+    background-color: #E5E9D5;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.payment-details h4,
+.direct-payment-message h4 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: #593923;
+    margin-top: 0;
+}
+
+.payment-details p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.payment-qr {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    max-height: 430px;
+    height: auto;
+    object-fit: contain;
+    background-color: white;
+    padding: 10px;
+    border-radius: 10px;
+    margin: 20px auto;
+}
+
+.qr-instruction {
+    color: #6B594B;
+    font-size: 12px !important;
+}
+
+#receiptGroup {
+    background-color: #F2F0E6;
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+#receiptGroup input {
+    background-color: white;
+}
+
+.direct-payment-message {
+    background-color: #E5E9D5;
+    border-left: 4px solid #AAB78A;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.direct-payment-message p {
+    font-size: 14px;
+}
+
+.payment-details[hidden],
+#receiptGroup[hidden],
+.direct-payment-message[hidden] {
+    display: none !important;
+}
+
+/* PICKUP AND DELIVERY DETAILS */
+
+.delivery-details {
+    background-color: #E5E9D5;
+    padding: 22px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 4px solid #AAB78A;
+}
+
+.delivery-details h4 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: #593923;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.delivery-details[hidden] {
+    display: none !important;
+}
+
+/* CHECKOUT - SHOPPING CART */
+
+.checkout-cart {
+    background-color: #E5E9D5;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.checkout-cart h3 {
+    margin-top: 0;
+}
+
+.checkout-cart a {
+    color: #593923;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.checkout-cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    background-color: #FFF4E5;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.checkout-cart-details {
+    flex: 1;
+    min-width: 130px;
+}
+
+.checkout-cart-details p {
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.cart-edit-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cart-edit-controls button {
+    background-color: #AAB78A;
+    color: #2B190F;
+    border: none;
+    border-radius: 5px;
+    padding: 7px 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cart-edit-controls .remove-cart-item {
+    background-color: #593923;
+    color: #FFF4E5;
+}
+
+.cart-item-subtotal {
+    min-width: 80px;
+    text-align: right;
+}
+
+.checkout-cart-total {
+    display: flex;
+    justify-content: space-between;
+    border-top: 2px solid #AAB78A;
+    padding-top: 15px;
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+.cart-reminder {
+    font-size: 12px;
+    color: #6B594B;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+/* ABOUT */
+
+.about-section {
+    padding: 65px 8%;
+    background-color: #FFF4E5;
+}
+
+.about-text {
+    max-width: 850px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+.about-text h2 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    margin: 5px 0;
+}
+
+/* FEATURES */
+
+.features-section {
+    padding: 55px 7%;
+    background-color: #E5E9D5;
+    text-align: center;
+}
+
+.features-section h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+}
+
+.feature-list {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.feature-card {
+    width: 40%;
+    max-width: 400px;
+    background-color: #FFF4E5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.feature-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.feature-card h3 {
+    font-family: Georgia, serif;
+}
+
+.feature-card p {
+    padding: 0 15px 15px;
+}
+
+/* REVIEWS */
+
+.reviews-section {
+    background-color: #2B190F;
+    color: #FFF4E5;
+    padding: 55px 7%;
+}
+
+.reviews-section .section-heading p {
+    color: #E5D7C5;
+}
+
+.review-list {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.review-card {
+    width: 50%;
+    max-width: 450px;
+    padding: 22px;
+    border: 1px solid #AAB78A;
+    border-radius: 10px;
+    line-height: 1.6;
+}
+
+.stars {
+    color: #E7B64D;
+    font-size: 22px;
+}
+
+/* ABOUT US - ORIGIN STORY */
+
+.story-section {
+    background-color: #E5E9D5;
+    padding: 60px 8%;
+}
+
+.story-content {
+    max-width: 850px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+.story-content h2,
+.community-content h2 {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    margin: 8px 0 18px;
+}
+
+
+/* ABOUT US - QUALITY COMMITMENT */
+
+.quality-section {
+    background-color: #FFF4E5;
+    padding: 60px 7%;
+}
+
+.quality-list {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.quality-card {
+    width: 30%;
+    min-width: 220px;
+    max-width: 350px;
+    background-color: #E5E9D5;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+}
+
+.quality-icon {
+    font-size: 35px;
+    color: #78864F;
+}
+
+.quality-card h3 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+}
+
+.quality-card p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* ABOUT US - COMMUNITY */
+
+.community-section {
+    background-color: #E5E9D5;
+    padding: 60px 8%;
+}
+
+.community-content {
+    max-width: 850px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+.community-location {
+    background-color: #FFF4E5;
+    border-left: 4px solid #AAB78A;
+    padding: 15px 20px;
+    margin-top: 25px;
+}
+
+.community-location p {
+    margin-bottom: 0;
+}
+
+
+/* ABOUT US - CUSTOMER FEEDBACK */
+
+.community-feedback {
+    max-width: 650px;
+    margin: 35px auto 0;
+    text-align: center;
+    line-height: 1.7;
+}
+
+.community-feedback h3 {
+    font-family: Georgia, serif;
+    color: #AAB78A;
+    font-size: 24px;
+}
+
+/* FOOTER */
+
+.footer {
+    background-color: #2B190F;
+    color: #FFF4E5;
+    padding: 35px 7% 15px;
+    border-top: 2px solid #AAB78A;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    padding-bottom: 25px;
+}
+
+.footer-content h3 {
+    color: #AAB78A;
+    font-family: Georgia, serif;
+}
+
+.footer-content p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.footer-content a {
+    color: #FFF4E5;
+}
+
+.footer-content a:hover {
+    color: #AAB78A;
+}
+
+.footer-brand h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+}
+
+.copyright {
+    border-top: 1px solid #806B58;
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+/* 
+All screen size rules are grouped here.
+*/
+
+/* PHONE SCREEN */
+
+@media screen and (max-width: 700px) {
+
+    .header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navigation {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .hero,
+    .cake-section {
+        flex-direction: column;
+    }
+
+    .hero-c,
+    .hero-picture,
+    .cake-picture,
+    .cake-content {
+        width: 100%;
+    }
+
+    .hero-c h2 {
+        font-size: 42px;
+    }
+
+    .hero-picture img,
+    .cake-picture img {
+        height: 240px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .review-list,
+    .footer-content {
+        flex-direction: column;
+    }
+
+    .review-card {
+        width: 100%;
+    }
+
+    .feature-list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .feature-card {
+        width: 100%;
+    }
+
+    .copyright {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .product-card {
+        width: 100%;
+    }
+
+    .order-section {
+        padding: 35px 5%;
+    }
+
+    .order-form {
+        padding: 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+}/* RESPONSIVE DESIGN FOR NEW HOMEPAGE SECTIONS */
+
+@media screen and (max-width: 700px) {
+
+    .holiday-banner {
+        flex-direction: column;
+        gap: 7px;
+        padding: 12px 5%;
+    }
+
+    .daily-bakes-section {
+        padding: 40px 5%;
+    }
+
+    .daily-bakes-list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .daily-bake-card {
+        width: 100%;
+        max-width: 450px;
+    }
+
+    .daily-bake-info p {
+        min-height: auto;
+    }
+
+    .filter-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .filter {
+        margin: 4px;
+        padding: 9px 14px;
+        font-size: 12px;
+    }
+
+    .product-card {
+        width: 100%;
+    }
+}/* RESPONSIVE DESIGN FOR ABOUT US AND CAKE STUDIO */
+
+@media screen and (max-width: 700px) {
+
+    .story-section,
+    .community-section,
+    .quality-section,
+    .flavor-section,
+    .cake-sizing-section {
+        padding: 40px 5%;
+    }
+
+    .quality-list,
+    .flavor-list,
+    .cake-size-list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .quality-card,
+    .flavor-card {
+        width: 100%;
+        max-width: 450px;
+    }
+
+    .cake-size-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .cake-chart-container {
+        padding: 15px;
+    }
+
+    .cake-chart th,
+    .cake-chart td {
+        padding: 10px;
+        font-size: 12px;
+        min-width: 115px;
+    }
+
+    .cake-order-callout {
+        padding: 40px 5%;
+    }
+
+    .cake-order-callout h2 {
+        font-size: 28px;
+    }
+
+}/* MOBILE PAYMENT DESIGN */
+
+@media screen and (max-width: 700px) {
+    .payment-details {
+        padding: 18px;
+    }
+
+    .payment-qr {
+        max-width: 280px;
+    }
+}@media screen and (max-width: 700px) {
+    .delivery-details {
+        padding: 18px;
+    }
+}
+
+/* MOBILE CART DESIGN */
+
+@media screen and (max-width: 700px) {
+
+    .cart-controls {
+        flex-direction: column;
+    }
+
+    .cart-quantity,
+    .cart-unit {
+        width: 100%;
+    }
+
+    .checkout-cart {
+        padding: 15px;
+    }
+
+    .checkout-cart-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cart-edit-controls {
+        flex-wrap: wrap;
+    }
+
+    .cart-item-subtotal {
+        text-align: left;
+    }
+}
 
 /* MOBILE CAKE BUILDER */
 
@@ -1553,4 +1573,13 @@ a {
         font-size: 12px;
     }
 
+}
+
+/* HOME AND MENU CARD ALIGNMENT — MOBILE */
+@media screen and (max-width: 700px) {
+    .daily-bake-card,
+    .product-card { width: 100%; flex: 1 1 100%; }
+    .daily-bake-info p,
+    .product-info p { min-height: 0; }
+    .product-card img { height: 210px; flex-basis: 210px; }
 }
