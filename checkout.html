@@ -35,21 +35,7 @@
             </div>
 
             <form class="order-form" id="orderForm"
-                  action="https://formspree.io/f/xbgylapz"
-                  method="POST" enctype="multipart/form-data">
-
-                <input type="hidden" name="_next"
-                       value="https://hgamana-dev.github.io/gamana-website/checkout.html?submitted=1">
-                
-                <input type="hidden" name="_url"
-                       value="https://hgamana-dev.github.io/gamana-website/checkout.html">
-                <input type="hidden" name="_subject"
-                       value="New Majo Panya Customer Order">
-
-                <input type="hidden" name="_template" value="table">
-
-                <input type="hidden" name="_autoresponse"
-                       value="Hello! Thank you for choosing Majo Panya! We have received your order successfully. Our bakery will contact you soon to confirm your order. Fly, Bake, Smile!">
+                method="POST" enctype="multipart/form-data">
                 
                 <input type="hidden" id="cartOrderSummary" name="Cart Order Summary">
                 <input type="hidden" id="cartOrderTotal" name="Order Total">
@@ -109,7 +95,7 @@
                     <label for="products">Products and Quantity</label>
                     <textarea id="products" name="Products and Quantity"
                               rows="3" readonly
-                              placeholder="Your selected cart items will appear here automatically.""></textarea>
+                              placeholder="Your selected cart items will appear here automatically."></textarea>
                     <small>
                         Products are automatically listed from your shopping cart.
                         Adjust quantities in the cart above.
@@ -443,6 +429,8 @@
         </div>
     </footer>
 
+    <script src="https://forminit.com/sdk/v1/forminit.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>

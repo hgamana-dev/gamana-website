@@ -645,7 +645,10 @@ const orderForm = document.getElementById("orderForm");
 
 if (orderForm) {
 
-    orderForm.addEventListener("submit", function(event) {
+    orderForm.addEventListener("submit", async function(event) {
+
+        // Stop the browser from submitting the form normally.
+        event.preventDefault();
 
         const formMessage = document.getElementById("formMessage");
         const submitButton = document.getElementById("submitBtn");
@@ -653,16 +656,15 @@ if (orderForm) {
         const selectedOrder = orderType.value.toLowerCase();
         const includesCake = selectedOrder.includes("custom cake");
 
+        // CHECK 1: Cart must not be empty.
         if (cart.length === 0) {
-            event.preventDefault();
-
             formMessage.textContent =
                 "Your cart is empty. Please add products or a custom cake before submitting.";
-
             formMessage.style.color = "red";
             return;
         }
 
+        // CHECK 2: Custom cake must be added to the cart.
         if (includesCake) {
 
             const cakeInCart = cart.some(function(item) {
@@ -670,44 +672,38 @@ if (orderForm) {
             });
 
             if (!cakeInCart) {
-                event.preventDefault();
-
                 formMessage.textContent =
                     "Please configure your cake and add it to your cart.";
-
                 formMessage.style.color = "red";
                 return;
             }
         }
 
+        // CHECK 3: Do not allow a cake in the cart if cake was not selected.
         if (!includesCake && cart.some(function(item) {
             return item.type === "cake";
         })) {
-            event.preventDefault();
-
             formMessage.textContent =
                 "Your cart contains a custom cake. Please select Custom Cake or Both as your order type.";
-
             formMessage.style.color = "red";
             return;
         }
 
+        // CHECK 4: GCash and Maya require a receipt.
         const selectedPayment = payment.value;
 
         if (
             (selectedPayment === "GCash" || selectedPayment === "Maya") &&
             !paymentReceipt.files.length
         ) {
-            event.preventDefault();
-
             formMessage.textContent =
                 "Please upload your payment receipt before submitting.";
-
             formMessage.style.color = "red";
             paymentReceipt.focus();
             return;
         }
 
+        // CHECK 5: Uploaded files must not exceed 10 MB in total.
         const referenceImage = document.getElementById("referenceImage");
 
         let totalFileSize = 0;
@@ -721,15 +717,13 @@ if (orderForm) {
         }
 
         if (totalFileSize > 10 * 1024 * 1024) {
-            event.preventDefault();
-
             formMessage.textContent =
                 "Your uploaded files exceed the 10 MB total limit. Please choose smaller files.";
-
             formMessage.style.color = "red";
             return;
         }
 
+        // CREATE THE ORDER SUMMARY.
         const summary = cart.map(function(item) {
 
             let line = item.name +
@@ -752,6 +746,7 @@ if (orderForm) {
         }).join("\n\n");
 
         document.getElementById("cartOrderSummary").value = summary;
+
         document.getElementById("cartOrderTotal").value =
             money(getCartTotal());
 
@@ -771,6 +766,7 @@ if (orderForm) {
                 return total + item.price * item.quantity;
             }, 0));
 
+        // SHOW LOADING MESSAGE.
         formMessage.textContent =
             "Your order is being submitted. Please wait.";
 
@@ -778,6 +774,188 @@ if (orderForm) {
 
         submitButton.textContent = "Sending Order...";
         submitButton.disabled = true;
+
+        try {
+
+            // PREPARE FORMINIT DATA.
+            const formData = new FormData();
+
+            // Forminit sender email.
+            formData.append(
+                "fi-sender-email",
+                document.getElementById("email").value.trim()
+            );
+
+            // Add text fields using Forminit's required naming format.
+            const fields = [
+                ["customer_name", "customerName"],
+                ["order_type", "orderType"],
+                ["products", "products"],
+                ["cart_order_summary", "cartOrderSummary"],
+                ["order_total", "cartOrderTotal"],
+                ["custom_cake_details", "cakeOrderDetails"],
+                ["custom_cake_price", "cakeOrderPrice"],
+                ["cake_flavor", "cakeFlavor"],
+                ["cake_size", "cakeSize"],
+                ["cake_tiers", "cakeTiers"],
+                ["event_date", "eventDate"],
+                ["cake_design_description", "cakeDescription"],
+                ["pickup_or_delivery", "deliveryMethod"],
+                ["delivery_purok", "purok"],
+                ["delivery_barangay", "barangay"],
+                ["delivery_municipality", "municipality"],
+                ["other_instructions", "notes"],
+                ["payment_method", "payment"]
+            ];
+
+            fields.forEach(function(field) {
+
+                const element = document.getElementById(field[1]);
+
+                if (element) {
+                    formData.append(
+                        "fi-text-" + field[0],
+                        element.value
+                    );
+                }
+            });
+
+            // Add selected cake decorations.
+            const selectedAddons = getSelectedCakeAddons()
+                .map(function(addon) {
+                    return addon.name + " (" + money(addon.price) + ")";
+                })
+                .join(", ");
+
+            formData.append(
+                "fi-text-cake_decorations",
+                selectedAddons || "None"
+            );
+
+            // Add uploaded cake reference image.
+            if (referenceImage.files.length > 0) {
+                formData.append(
+                    "fi-file-cake_reference",
+                    referenceImage.files[0]
+                );
+            }
+
+            // Add uploaded payment receipt.
+            if (paymentReceipt.files.length > 0) {
+                formData.append(
+                    "fi-file-payment_receipt",
+                    paymentReceipt.files[0]
+                );
+            }
+
+            // SUBMIT THE ORDER TO FORMINIT.
+            const forminit = new Forminit();
+
+            const result = await forminit.submit(
+                "ii7rwk49r0g",
+                formData
+            );
+
+            if (result.error) {
+                throw new Error(result.error.message);
+            }
+
+            // FORMINIT HAS RECEIVED THE ORDER.
+            // NOW SEND THE CUSTOMER'S CONFIRMATION EMAIL.
+
+            let emailSent = true;
+
+            try {
+
+                await emailjs.send(
+                    "service_9vtszjc",
+                    "template_5m8lxvg",
+                    {
+                        customer_email:
+                            document.getElementById("email").value.trim(),
+
+                        customer_name:
+                            document.getElementById("customerName").value.trim(),
+
+                        order_summary: summary,
+
+                        order_total: money(getCartTotal()),
+
+                        payment_method: payment.value,
+
+                        delivery_method: deliveryMethod.value
+                    },
+                    "qetMbMsZC5HEvjp89"
+                );
+
+            } catch (emailError) {
+
+                console.error("EmailJS error:", emailError);
+                emailSent = false;
+            }
+
+            // CLEAR THE CART AFTER FORMINIT SUCCESS.
+            cart = [];
+            localStorage.removeItem(cartStorageKey);
+
+            // RESET THE FORM.
+            orderForm.reset();
+
+            // Refresh the cart and dependent displays.
+            renderCheckoutCart();
+            updateMenuCartCount();
+            updateCakePriceDisplay();
+
+            if (orderType) {
+                orderType.dispatchEvent(new Event("change"));
+            }
+
+            if (payment) {
+                payment.dispatchEvent(new Event("change"));
+            }
+
+            if (deliveryMethod) {
+                deliveryMethod.dispatchEvent(new Event("change"));
+            }
+
+            const cakeMessage = document.getElementById("cakeCartMessage");
+
+            if (cakeMessage) {
+                cakeMessage.textContent = "";
+            }
+
+            // SHOW THE CORRECT RESULT.
+            if (emailSent) {
+
+                formMessage.textContent =
+                    "Thank you! Your order has been received successfully. A confirmation email has been sent to your email address.";
+
+                formMessage.style.color = "#536B3D";
+
+            } else {
+
+                formMessage.textContent =
+                    "Your order was received successfully, but we could not send the confirmation email. Please contact Majo Panya to confirm your order.";
+
+                formMessage.style.color = "#593923";
+            }
+
+        } catch (error) {
+
+            // THE ORDER WAS NOT SUCCESSFULLY RECEIVED BY FORMINIT.
+            console.error("Order submission error:", error);
+
+            formMessage.textContent =
+                "Sorry, we could not submit your order. Please check your internet connection and try again. Your cart and form details have been kept.";
+
+            formMessage.style.color = "red";
+
+        } finally {
+
+            // RESTORE THE SUBMIT BUTTON.
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Order Request →";
+        }
 
     });
 
